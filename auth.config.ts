@@ -1,0 +1,29 @@
+import type { NextAuthConfig } from 'next-auth';
+
+export const authConfig = {
+  pages: {
+    signIn: '/login',
+  },
+  callbacks: {
+    authorized({ auth, request: { nextUrl } }) {
+      const isLoggedIn = !!auth?.user;
+
+      const isProtected = 
+      nextUrl.pathname.startsWith('/recipes/new') ||
+      nextUrl.pathname.startsWith('/recipes/edit');
+;
+
+      if (isProtected) {
+        if (isLoggedIn) return true;
+        return false;
+      }
+
+      if (isLoggedIn && nextUrl.pathname === '/login') {
+        return Response.redirect(new URL('/recipes', nextUrl));
+      }
+
+      return true;
+    },
+  },
+  providers: [], 
+} satisfies NextAuthConfig;
