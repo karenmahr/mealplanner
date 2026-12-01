@@ -84,7 +84,7 @@ Recipe feedback and ratings will be added after the core MVP is stable.
 
 ## Project conventions
 
-- Application code lives in `src/`.
+- Application code lives in the root-level `app/`, `components/`, `lib/`, and `types/` directories.
 - Database access runs only on the server.
 - Database queries use parameterized SQL through the Neon serverless driver.
 - SQL schema changes are stored as versioned migration files.
