@@ -5,14 +5,14 @@
 - MealPlanner is a personal recipe catalog and weekly meal-planning web app.
 - Use Next.js 16 App Router, React, TypeScript, and Tailwind CSS.
 - Deploy the app to Vercel.
-- The target source layout is `src/app`, `src/components`, `src/lib`, and `src/types`. Keep application code inside `src/`. If migrating existing root-level application files, move related imports together and do not leave duplicate route trees.
+- The source layout is `app`, `components`, `lib`, and `types` at the repository root. Keep related imports together and do not create duplicate route trees.
 - Use the existing npm scripts: `npm run dev`, `npm run lint`, `npm run build`, and `npm run format:check`.
 
 ## Architecture
 
 - Use App Router file conventions for routes. MVP routes are `/`, `/login`, `/recipes`, `/recipes/new`, `/recipes/[id]`, `/recipes/[id]/edit`, `/dashboard`, and `/planner`.
-- Keep reusable UI in `src/components` and group it by feature: `layout`, `auth`, `ingredients`, `recipes`, `planner`, and `feedback`.
-- Keep shared server-only database access and validation helpers in `src/lib`; shared TypeScript types belong in `src/types`.
+- Keep reusable UI in `components` and group it by feature: `layout`, `auth`, `ingredients`, `recipes`, `planner`, and `feedback`.
+- Keep shared server-only database access and validation helpers in `lib`; shared TypeScript types belong in `types`.
 - Prefer Server Components. Add `'use client'` only to components that need state, event handlers, browser APIs, or interactive controls.
 - Keep Client Component props serializable. Do not import server-only modules from Client Components.
 

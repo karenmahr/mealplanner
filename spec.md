@@ -218,7 +218,7 @@ The application will use Neon PostgreSQL as its relational SQL database, deploye
 The shared layout, ingredient, and recipe components are Week 04 implementation priorities. `StarRating` and `FeedbackItem` may be built as presentational, reusable components in Week 04, while persisted feedback workflows remain Phase 2. Components with user interaction (forms, badges, rating selection) are Client Components; layout and presentational components remain Server Components unless they require client behavior.
 
 ```text
-src/components/
+components/
 ├── layout/
 │   ├── Header.tsx
 │   ├── Footer.tsx
