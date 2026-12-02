@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import PreviewCard from '@/components/recipes/PreviewCard';
+import PreviewCard from '@/app/components/recipes/PreviewCard';
 import { demoRecipes } from '@/lib/recipes';
 
 export default function RecipesPage() {

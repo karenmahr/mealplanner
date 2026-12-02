@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import DetailsCard from '@/components/recipes/DetailsCard';
+import DetailsCard from '@/app/components/recipes/DetailsCard';
 import { getRecipeById } from '@/lib/recipes';
 
 type RecipeDetailsPageProps = {
