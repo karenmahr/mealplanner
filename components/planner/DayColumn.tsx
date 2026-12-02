@@ -17,7 +17,7 @@ export default function DayColumn({
   onClear,
 }: DayColumnProps) {
   return (
-    <section className="min-w-64 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+    <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
       <h2 className="font-display text-xl font-bold text-[#1F2937]">{day}</h2>
       <div className="mt-4 space-y-3">
         {(['lunch', 'dinner'] as const).map((mealType) => {
