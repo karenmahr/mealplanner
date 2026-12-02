@@ -1,7 +1,10 @@
 'use server';
 
+import { neon } from '@neondatabase/serverless';
 import { signIn } from '@/auth';
-import { AuthError } from 'next-auth';
+import { AuthError, User } from 'next-auth';
+
+const sql = neon(process.env.DATABASE_URL!);
 
 export async function authenticate(
   prevState: string | undefined,
@@ -19,5 +22,28 @@ export async function authenticate(
       }
     }
     throw error;
+  }
+}
+
+export type DbUser = {
+  id: string;
+  name: string;
+  email: string;
+  password: string;
+};
+
+export async function getUserByEmail(email: string): Promise<DbUser | null> {
+  try {
+    const rows = await sql`
+      SELECT id, name, email, password
+      FROM users
+      WHERE LOWER(email) = LOWER(${email.trim()})
+      LIMIT 1
+    `;
+
+    return (rows[0] as DbUser) ?? null;
+  } catch (error) {
+    console.error('Error fetching user by email:', error);
+    throw new Error('Failed to fetch user.');
   }
 }

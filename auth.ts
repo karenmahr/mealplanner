@@ -3,9 +3,9 @@ import Credentials from 'next-auth/providers/credentials';
 import { z } from 'zod';
 import bcrypt from 'bcryptjs';
 import { authConfig } from './auth.config';
-import { getUserByEmail } from '@/lib/recipes'; // your DB query function
+import { getUserByEmail } from '@/lib/actions';
 
-export const { auth, signIn, signOut } = NextAuth({
+export const { handlers, signIn, signOut, auth } = NextAuth({
   ...authConfig,
   providers: [
     Credentials({
@@ -20,11 +20,13 @@ export const { auth, signIn, signOut } = NextAuth({
         const user = await getUserByEmail(email);
         if (!user) return null;
 
-        const passwordsMatch = await bcrypt.compare(password, user.passwordHash);
+       const passwordsMatch = await bcrypt.compare(password, user.password);
         if (passwordsMatch) return user;
 
-        return null;
-      },
-    }),
+        return {id: String(user.id),
+          name: user.name,
+          email: user.email,
+      };
+}}),
   ],
 });
