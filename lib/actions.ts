@@ -29,13 +29,15 @@ export type DbUser = {
   id: string;
   name: string;
   email: string;
-  password: string;
+  password_hash: string;
 };
+
+export type PublicUser = Omit<DbUser, 'password_hash'>;
 
 export async function getUserByEmail(email: string): Promise<DbUser | null> {
   try {
     const rows = await sql`
-      SELECT id, name, email, password
+      SELECT id, name, email, password_hash
       FROM users
       WHERE LOWER(email) = LOWER(${email.trim()})
       LIMIT 1

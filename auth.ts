@@ -20,13 +20,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const user = await getUserByEmail(email);
         if (!user) return null;
 
-       const passwordsMatch = await bcrypt.compare(password, user.password);
-        if (passwordsMatch) return user;
+       const passwordsMatch = await bcrypt.compare(password, user.password_hash);
+        if (!passwordsMatch) return null;
 
-        return {id: String(user.id),
+        return {
+          id: String(user.id),
           name: user.name,
           email: user.email,
-      };
-}}),
+        };
+      }
+    }),
   ],
 });

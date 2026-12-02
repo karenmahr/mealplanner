@@ -11,7 +11,7 @@ export const authConfig = {
 
       const isProtected = 
       nextUrl.pathname.startsWith('/recipes/new') ||
-      nextUrl.pathname.startsWith('/recipes/edit');
+      /^\/recipes\/[^/]+\/edit(\/|$)/.test(nextUrl.pathname);
 ;
 
       if (isProtected) {
