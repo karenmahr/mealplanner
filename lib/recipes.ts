@@ -1,7 +1,13 @@
+import 'server-only';
+
+import {
+  getCatalogRecipes,
+  getRecipeById as getCatalogRecipeById,
+  type CatalogRecipe,
+} from '@/lib/recipes-db';
 import type { Recipe } from '@/types';
 
-// Temporary data while the Neon database and SQL queries are implemented.
-// Replace these functions with parameterized SQL queries in a later PR.
+// Still used by the planner until the planner reads recipes from the database.
 export const demoRecipes: Recipe[] = [
   {
     id: 'lemon-herb-pasta',
@@ -17,6 +23,26 @@ export const demoRecipes: Recipe[] = [
   },
 ];
 
-export function getRecipeById(id: string) {
-  return demoRecipes.find((recipe) => recipe.id === id);
+// The database allows empty description, image, and prep time; the UI expects plain values.
+function toRecipe(recipe: CatalogRecipe): Recipe {
+  return {
+    id: recipe.id,
+    title: recipe.title,
+    description: recipe.description ?? '',
+    imageUrl: recipe.imageUrl ?? '',
+    instructions: recipe.instructions,
+    prepTimeMinutes: recipe.prepTimeMinutes ?? 0,
+    createdAt: recipe.createdAt,
+    userId: recipe.userId,
+  };
+}
+
+export async function getRecipes(): Promise<Recipe[]> {
+  const recipes = await getCatalogRecipes({ search: null, ingredients: [] });
+  return recipes.map(toRecipe);
+}
+
+export async function getRecipeById(id: string): Promise<Recipe | null> {
+  const recipe = await getCatalogRecipeById(id);
+  return recipe ? toRecipe(recipe) : null;
 }
