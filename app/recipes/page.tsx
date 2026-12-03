@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import IngredientSearch from '@/components/recipes/IngredientSearch';
 import PreviewCard from '@/components/recipes/PreviewCard';
 import { demoRecipes } from '@/lib/recipes';
 
@@ -25,6 +26,7 @@ export default function RecipesPage() {
           Create recipe
         </Link>
       </div>
+      <IngredientSearch />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {demoRecipes.map((recipe) => (
           <PreviewCard key={recipe.id} recipe={recipe} />
