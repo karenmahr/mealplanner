@@ -9,7 +9,7 @@
 
 ### User Story 1 - Authenticated Meal-Planning Workspace (Priority: P0)
 
-A user signs up or logs in through Clerk, remains signed in across visits, and opens a workspace containing only that user's saved plans and custom recipes.
+A user signs up or logs in through Auth.js, remains signed in across visits, and opens a workspace containing only that user's saved plans and custom recipes.
 
 **Why this priority**: Authentication and ownership boundaries are required for all personalized catalog and calendar behavior.
 
@@ -117,7 +117,7 @@ A user reads ratings and feedback for published recipes and an authenticated use
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST authenticate users with Clerk and associate personalized data with the authenticated identity.
+- **FR-001**: The system MUST authenticate users with Auth.js and associate personalized data with the authenticated identity.
 - **FR-002**: The system MUST persist weekly schedules, custom recipes, ingredients, feedback, and other required application data in a relational SQL database.
 - **FR-003**: The system MUST provide a reproducible pre-seeded recipe catalog.
 - **FR-004**: The catalog MUST support recipe discovery and multi-ingredient filtering.
@@ -208,7 +208,7 @@ The application will use Neon PostgreSQL as its relational SQL database, deploye
 ### Database Access
 
 - Store the Neon connection string only in `DATABASE_URL` environment variables (`.env.local` for local development and Vercel project settings for deployments); never commit it to source control.
-- Store Clerk configuration only in Clerk environment variables (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`); never commit secrets to source control.
+- Store Better Auth configuration only in environment variables (`BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`); never commit secrets to source control.
 - Store versioned SQL migration files for tables, relations, indexes, constraints, and schema changes.
 - Query Neon with parameterized SQL only in Server Components, Route Handlers, Server Actions, and server-only modules. Client Components must call server code rather than importing the database driver or credentials.
 - Use seeded development data and a non-production Neon branch/database for local testing.
@@ -282,7 +282,7 @@ These are implementation constraints rather than additional MealPlanner function
 - Use TypeScript.
 - Use Neon PostgreSQL as the application database, deployed with Vercel.
 - Use the Neon serverless driver and parameterized SQL for server-side database access.
-- Use Clerk for authentication, identity management, and protected routes.
+- Use Auth.js for authentication, identity management, and protected routes.
 - Demonstrate appropriate Server Component and Client Component usage.
 - Demonstrate at least one complete Client → Route Handler → Database flow.
 - Implement complete CRUD behavior for at least two data models.

@@ -2,8 +2,8 @@
 -- Safe to run more than once: existing rows are left alone.
 
 -- Catalog recipes belong to a system user, since recipe.user_id is required.
-INSERT INTO users (name, email)
-VALUES ('MealPlanner Catalog', 'catalog@mealplanner.local')
+INSERT INTO users (name, email, password_hash)
+VALUES ('MealPlanner Catalog', 'catalog@mealplanner.local', '$2b$10$0iHFVL0.LUMBZjCxUlmJWOiWe/tcMJcWEtqn9KsIVPZo0W2v5tjnK')
 ON CONFLICT (email) DO NOTHING;
 
 INSERT INTO ingredient (name)

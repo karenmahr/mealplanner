@@ -1,6 +1,7 @@
+import { auth } from '@/auth';
+import { redirect } from 'next/navigation';
 import { notFound } from 'next/navigation';
-
-import RecipeForm from '@/components/recipes/RecipeForm';
+import RecipeForm from '@/app/components/recipes/RecipeForm';
 import { getRecipeById } from '@/lib/recipes';
 
 type EditRecipePageProps = {
@@ -8,6 +9,11 @@ type EditRecipePageProps = {
 };
 
 export default async function EditRecipePage({ params }: EditRecipePageProps) {
+  const session = await auth();
+  
+  if (!session?.user) {
+    redirect('/login');
+  }
   const { id } = await params;
   const recipe = getRecipeById(id);
 
