@@ -114,3 +114,7 @@ The project is in its planning and architecture phase for Week 03. Implementatio
 - Saved/favorite recipes
 - Advanced recipe filtering
 - Meal recommendations and meal swapping
+
+### Database Migrations
+
+If you are updating an existing Neon database instead of creating a fresh one from the base schema, copy and run the SQL inside `db/migrations/rename_password_to_password_hash.sql` in the Neon SQL Editor before starting the application.
