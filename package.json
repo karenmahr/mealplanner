@@ -9,6 +9,7 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "db:migrate:weekly": "node --env-file=.env.local scripts/migrate-weekly-meal-plan.mjs",
     "db:seed": "node --env-file=.env.local scripts/seed.mjs"
   },
   "dependencies": {

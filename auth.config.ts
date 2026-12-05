@@ -9,10 +9,10 @@ export const authConfig = {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
 
-      const isProtected = 
-      nextUrl.pathname.startsWith('/recipes/new') ||
-      /^\/recipes\/[^/]+\/edit(\/|$)/.test(nextUrl.pathname);
-;
+      const isProtected =
+        nextUrl.pathname.startsWith('/planner') ||
+        nextUrl.pathname.startsWith('/recipes/new') ||
+        /^\/recipes\/[^/]+\/edit(\/|$)/.test(nextUrl.pathname);
 
       if (isProtected) {
         if (isLoggedIn) return true;
@@ -26,5 +26,5 @@ export const authConfig = {
       return true;
     },
   },
-  providers: [], 
+  providers: [],
 } satisfies NextAuthConfig;

@@ -1,12 +1,20 @@
+
 'use client';
 
 import { useState } from 'react';
 
 import DayColumn from '@/components/planner/DayColumn';
+import {
+  assignMealPlanEntry,
+  clearMealPlanEntry,
+  type MealPlanEntry,
+} from '@/lib/meal-plan-actions';
 import type { MealType, PlannerAssignment, PlannerRecipe } from '@/types';
 
 type PlannerGridProps = {
   recipes: PlannerRecipe[];
+  weekStartDate: string;
+  initialEntries: MealPlanEntry[];
 };
 
 const days = [
@@ -19,27 +27,74 @@ const days = [
   'Sunday',
 ];
 
-export default function PlannerGrid({ recipes }: PlannerGridProps) {
-  const [assignments, setAssignments] = useState<PlannerAssignment>({});
+export default function PlannerGrid({
+  recipes,
+  weekStartDate,
+  initialEntries,
+}: PlannerGridProps) {
+  const [assignments, setAssignments] = useState<PlannerAssignment>(() =>
+    Object.fromEntries(
+      initialEntries.map((entry) => [
+        `${days[entry.dayOfWeek - 1]}-${entry.mealType}`,
+        entry.recipeId,
+      ])
+    )
+  );
+
   const [announcement, setAnnouncement] = useState('');
 
-  function assignRecipe(day: string, mealType: MealType, recipeId: string) {
+  async function assignRecipe(
+    day: string,
+    mealType: MealType,
+    recipeId: string
+  ) {
     const recipe = recipes.find((item) => item.id === recipeId);
-    if (!recipe) return;
+    const dayOfWeek = days.indexOf(day) + 1;
+
+    if (!recipe || dayOfWeek < 1) return;
+
+    const result = await assignMealPlanEntry({
+      weekStartDate,
+      recipeId,
+      dayOfWeek,
+      mealType,
+    });
+
+    if (!result.success) {
+      setAnnouncement(result.error);
+      return;
+    }
 
     setAssignments((current) => ({
       ...current,
       [`${day}-${mealType}`]: recipeId,
     }));
+
     setAnnouncement(`${recipe.title} planned for ${day} ${mealType}.`);
   }
 
-  function clearRecipe(day: string, mealType: MealType) {
+  async function clearRecipe(day: string, mealType: MealType) {
+    const dayOfWeek = days.indexOf(day) + 1;
+
+    if (dayOfWeek < 1) return;
+
+    const result = await clearMealPlanEntry({
+      weekStartDate,
+      dayOfWeek,
+      mealType,
+    });
+
+    if (!result.success) {
+      setAnnouncement(result.error);
+      return;
+    }
+
     setAssignments((current) => {
       const next = { ...current };
       delete next[`${day}-${mealType}`];
       return next;
     });
+
     setAnnouncement(`${day} ${mealType} cleared.`);
   }
 
