@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import DetailsCard from '@/app/components/recipes/DetailsCard';
 import { getRecipeById } from '@/lib/recipes';
+import FeedbackSection from '@/components/feedback/FeedbackSection';
 
 type RecipeDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -35,6 +36,8 @@ export default async function RecipeDetailsPage({
         </Link>
       </div>
       <DetailsCard recipe={recipe} />
+
+      <FeedbackSection />
     </main>
   );
 }
