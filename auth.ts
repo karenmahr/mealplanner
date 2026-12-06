@@ -7,6 +7,16 @@ import { getUserByEmail } from '@/lib/actions';
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   ...authConfig,
+  callbacks: {
+    ...authConfig.callbacks,
+    async session({ session, token }) {
+      if (session.user && token.sub) {
+        session.user.id = token.sub;
+      }
+
+      return session;
+    },
+  },
   providers: [
     Credentials({
       async authorize(credentials) {
@@ -20,7 +30,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const user = await getUserByEmail(email);
         if (!user) return null;
 
-       const passwordsMatch = await bcrypt.compare(password, user.password_hash);
+        const passwordsMatch = await bcrypt.compare(password, user.password_hash);
         if (!passwordsMatch) return null;
 
         return {
