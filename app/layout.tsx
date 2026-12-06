@@ -29,10 +29,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <SessionProvider>
           <Suspense fallback={<header className="h-16 border-b bg-white" />}>
-            <header className="h-16 border-b bg-white px-6 flex items-center justify-between">
-              <Link href="/" className="font-bold text-lg">
-                Meal Planner
-              </Link>
+            <header className="min-h-16 border-b bg-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                <Link href="/" className="font-bold text-lg">
+                  Meal Planner
+                </Link>
+                <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium">
+                  <Link href="/recipes" className="text-[#1F2937] hover:text-[#2E6F40] hover:underline">
+                    Recipes
+                  </Link>
+                  <Link href="/planner" className="text-[#1F2937] hover:text-[#2E6F40] hover:underline">
+                    Planner
+                  </Link>
+                </nav>
+              </div>
 
               <div className="flex items-center gap-4">
                 {session?.user ? (
@@ -43,12 +53,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     <SignOutButton />
                   </>
                 ) : (
-                  <Link
-                    href="/login"
-                    className="text-sm font-medium text-blue-600 hover:underline"
-                  >
-                    Sign In
-                  </Link>
+                  <>
+                    <Link
+                      href="/login"
+                      className="text-sm font-medium text-[#2E6F40] hover:underline"
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      href="/signup"
+                      className="rounded-lg bg-[#2E6F40] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#245a33]"
+                    >
+                      Sign Up
+                    </Link>
+                  </>
                 )}
               </div>
             </header>
