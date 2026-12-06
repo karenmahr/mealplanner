@@ -10,13 +10,17 @@ type PreviewCardProps = {
 export default function PreviewCard({ recipe }: PreviewCardProps) {
   return (
     <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-      <Image
-        alt={recipe.title}
-        className="h-52 w-full object-cover"
-        height={416}
-        src={recipe.imageUrl}
-        width={640}
-      />
+      {recipe.imageUrl ? (
+        <Image
+          alt={recipe.title}
+          className="h-52 w-full object-cover"
+          height={416}
+          src={recipe.imageUrl}
+          width={640}
+        />
+      ) : (
+        <div aria-hidden="true" className="h-52 w-full bg-[#edf7ef]" />
+      )}
       <div className="space-y-3 p-5">
         <p className="text-sm font-semibold text-[#2E6F40]">
           {recipe.prepTimeMinutes} minutes

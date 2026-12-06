@@ -1,9 +1,15 @@
 import Link from 'next/link';
 
+import IngredientSearch from '@/app/components/recipes/IngredientSearch';
 import PreviewCard from '@/app/components/recipes/PreviewCard';
-import { demoRecipes } from '@/lib/recipes';
+import { getRecipes } from '@/lib/recipes';
 
-export default function RecipesPage() {
+// Read recipes on every request so new ones show up without a redeploy.
+export const dynamic = 'force-dynamic';
+
+export default async function RecipesPage() {
+  const recipes = await getRecipes();
+
   return (
     <main className="page-shell py-12 sm:py-16">
       <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -25,11 +31,18 @@ export default function RecipesPage() {
           Create recipe
         </Link>
       </div>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {demoRecipes.map((recipe) => (
-          <PreviewCard key={recipe.id} recipe={recipe} />
-        ))}
-      </div>
+      <IngredientSearch />
+      {recipes.length === 0 ? (
+        <p className="text-slate-600">
+          No recipes yet. Create one to get started.
+        </p>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {recipes.map((recipe) => (
+            <PreviewCard key={recipe.id} recipe={recipe} />
+          ))}
+        </div>
+      )}
     </main>
   );
 }
