@@ -12,7 +12,7 @@ export default async function RecipeDetailsPage({
   params,
 }: RecipeDetailsPageProps) {
   const { id } = await params;
-  const recipe = getRecipeById(id);
+  const recipe = await getRecipeById(id);
 
   if (!recipe) {
     notFound();
