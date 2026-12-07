@@ -15,7 +15,7 @@ export default async function EditRecipePage({ params }: EditRecipePageProps) {
     redirect('/login');
   }
   const { id } = await params;
-  const recipe = getRecipeById(id);
+  const recipe = await getRecipeById(id);
 
   if (!recipe) {
     notFound();
