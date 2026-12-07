@@ -1,4 +1,4 @@
-﻿CREATE TABLE IF NOT EXISTS schedule_weeks (
+CREATE TABLE IF NOT EXISTS schedule_weeks (
   id SERIAL PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   week_start_date DATE NOT NULL,

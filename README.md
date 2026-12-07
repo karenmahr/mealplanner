@@ -55,6 +55,19 @@ npm run db:seed
 
 This creates the tables from `lib/schema.sql` if they don't exist, then runs every file in `db/seeds` in order. It is safe to run more than once.
 
+### Weekly meal planner migration
+
+After seeding the database, run the weekly meal planner migration:
+
+```bash
+npm run db:migrate:weekly
+```
+This creates the schedule_weeks and meal_plan_entries tables required by the weekly planner.
+
+Make sure your DATABASE_URL in .env.local points to your Neon PostgreSQL database before running the migration.
+
+Run this command once when setting up a new database, before accessing /planner.
+
 ### Recipe API
 
 `GET /api/recipes` returns the catalog as JSON: `{ "recipes": [...], "count": 6 }`.

@@ -1,3 +1,4 @@
+
 import type { MealType, PlannerRecipe } from '@/types';
 
 type MealSlotProps = {
@@ -5,6 +6,7 @@ type MealSlotProps = {
   mealType: MealType;
   recipes: PlannerRecipe[];
   selectedRecipeId?: string;
+  isSaving: boolean;
   onAssign: (recipeId: string) => void;
   onClear: () => void;
 };
@@ -19,6 +21,7 @@ export default function MealSlot({
   mealType,
   recipes,
   selectedRecipeId,
+  isSaving,
   onAssign,
   onClear,
 }: MealSlotProps) {
@@ -31,24 +34,22 @@ export default function MealSlot({
   return (
     <section
       aria-label={`${day} ${mealLabels[mealType]}`}
-      className={`rounded-xl border p-4 ${
-        isAssigned
+      className={`rounded-xl border p-4 ${isAssigned
           ? 'border-[#2E6F40]/30 bg-[#edf7ef]'
           : 'border-dashed border-stone-300 bg-stone-50'
-      }`}
+        }`}
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-semibold text-[#1F2937]">
           {mealLabels[mealType]}
         </p>
         <span
-          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-            isAssigned
+          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${isAssigned
               ? 'bg-[#2E6F40] text-white'
               : 'bg-stone-200 text-stone-700'
-          }`}
+            }`}
         >
-          {isAssigned ? 'Planned' : 'Open'}
+          {isSaving ? 'Saving...' : isAssigned ? 'Planned' : 'Open'}
         </span>
       </div>
 
@@ -71,7 +72,8 @@ export default function MealSlot({
           : `Choose ${day} ${mealLabels[mealType]}`}
       </label>
       <select
-        className="mt-4 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-[#1F2937] focus:border-[#2E6F40] focus:outline-none focus:ring-2 focus:ring-[#2E6F40]/30"
+        className="mt-4 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-[#1F2937] focus:border-[#2E6F40] focus:outline-none focus:ring-2 focus:ring-[#2E6F40]/30 disabled:cursor-not-allowed disabled:opacity-60"
+        disabled={isSaving}
         id={slotId}
         onChange={(event) => {
           if (event.target.value) onAssign(event.target.value);
@@ -88,11 +90,12 @@ export default function MealSlot({
 
       {selectedRecipe ? (
         <button
-          className="mt-3 text-sm font-semibold text-[#2E6F40] underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2"
+          className="mt-3 text-sm font-semibold text-[#2E6F40] underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          disabled={isSaving}
           onClick={onClear}
           type="button"
         >
-          Clear meal
+          {isSaving ? 'Saving...' : 'Clear meal'}
         </button>
       ) : null}
     </section>

@@ -42,6 +42,7 @@ export default function PlannerGrid({
   );
 
   const [announcement, setAnnouncement] = useState('');
+  const [savingSlots, setSavingSlots] = useState<Record<string, boolean>>({});
 
   async function assignRecipe(
     day: string,
@@ -50,52 +51,70 @@ export default function PlannerGrid({
   ) {
     const recipe = recipes.find((item) => item.id === recipeId);
     const dayOfWeek = days.indexOf(day) + 1;
+    const key = `${day}-${mealType}`;
 
-    if (!recipe || dayOfWeek < 1) return;
+    if (!recipe || dayOfWeek < 1 || savingSlots[key]) return;
 
-    const result = await assignMealPlanEntry({
-      weekStartDate,
-      recipeId,
-      dayOfWeek,
-      mealType,
-    });
+    setSavingSlots((current) => ({ ...current, [key]: true }));
 
-    if (!result.success) {
-      setAnnouncement(result.error);
-      return;
+    try {
+      const result = await assignMealPlanEntry({
+        weekStartDate,
+        recipeId,
+        dayOfWeek,
+        mealType,
+      });
+
+      if (!result.success) {
+        setAnnouncement(result.error);
+        return;
+      }
+
+      setAssignments((current) => ({
+        ...current,
+        [key]: recipeId,
+      }));
+
+      setAnnouncement(`${recipe.title} planned for ${day} ${mealType}.`);
+    } catch {
+      setAnnouncement('Unable to save this meal. Please try again.');
+    } finally {
+      setSavingSlots((current) => ({ ...current, [key]: false }));
     }
-
-    setAssignments((current) => ({
-      ...current,
-      [`${day}-${mealType}`]: recipeId,
-    }));
-
-    setAnnouncement(`${recipe.title} planned for ${day} ${mealType}.`);
   }
 
   async function clearRecipe(day: string, mealType: MealType) {
     const dayOfWeek = days.indexOf(day) + 1;
+    const key = `${day}-${mealType}`;
 
-    if (dayOfWeek < 1) return;
+    if (dayOfWeek < 1 || savingSlots[key]) return;
 
-    const result = await clearMealPlanEntry({
-      weekStartDate,
-      dayOfWeek,
-      mealType,
-    });
+    setSavingSlots((current) => ({ ...current, [key]: true }));
 
-    if (!result.success) {
-      setAnnouncement(result.error);
-      return;
+    try {
+      const result = await clearMealPlanEntry({
+        weekStartDate,
+        dayOfWeek,
+        mealType,
+      });
+
+      if (!result.success) {
+        setAnnouncement(result.error);
+        return;
+      }
+
+      setAssignments((current) => {
+        const next = { ...current };
+        delete next[key];
+        return next;
+      });
+
+      setAnnouncement(`${day} ${mealType} cleared.`);
+    } catch {
+      setAnnouncement('Unable to clear this meal. Please try again.');
+    } finally {
+      setSavingSlots((current) => ({ ...current, [key]: false }));
     }
-
-    setAssignments((current) => {
-      const next = { ...current };
-      delete next[`${day}-${mealType}`];
-      return next;
-    });
-
-    setAnnouncement(`${day} ${mealType} cleared.`);
   }
 
   if (!recipes.length) {
@@ -147,6 +166,7 @@ export default function PlannerGrid({
             onAssign={assignRecipe}
             onClear={clearRecipe}
             recipes={recipes}
+            savingSlots={savingSlots}
           />
         ))}
       </div>

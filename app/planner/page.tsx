@@ -5,6 +5,7 @@ import { getWeeklyMealPlan } from '@/lib/meal-plan-actions';
 import { redirect } from 'next/navigation';
 
 function getCurrentWeekStartDate() {
+  // Use Mexico City time to keep the planner's weekly dates consistent.
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Mexico_City',
   }).format(new Date());

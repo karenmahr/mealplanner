@@ -1,3 +1,4 @@
+
 import MealSlot from '@/components/planner/MealSlot';
 import type { MealType, PlannerRecipe } from '@/types';
 
@@ -5,6 +6,7 @@ type DayColumnProps = {
   day: string;
   recipes: PlannerRecipe[];
   assignments: Record<string, string | undefined>;
+  savingSlots: Record<string, boolean>;
   onAssign: (day: string, mealType: MealType, recipeId: string) => void;
   onClear: (day: string, mealType: MealType) => void;
 };
@@ -13,6 +15,7 @@ export default function DayColumn({
   day,
   recipes,
   assignments,
+  savingSlots,
   onAssign,
   onClear,
 }: DayColumnProps) {
@@ -32,6 +35,7 @@ export default function DayColumn({
               onClear={() => onClear(day, mealType)}
               recipes={recipes}
               selectedRecipeId={assignments[key]}
+              isSaving={savingSlots[key]}
             />
           );
         })}
