@@ -1,15 +1,15 @@
 # MealPlanner
 
-MealPlanner is a full-stack recipe catalog and weekly meal-planning application. Authenticated users will be able to discover recipes by ingredient, manage their own recipes, and organize lunch and dinner plans for the week.
+MealPlanner is a full-stack recipe catalog and weekly meal-planning application for busy families and students who want to decide what to cook from what they already have. Users can browse recipes, search by the ingredients in their pantry, sign in to add and edit their own recipes, and plan a lunch and dinner for each day of the week.
+
+Live site: https://mealplanner-indol-two.vercel.app
 
 ## Team members
 
-Replace the placeholders before submitting Week 03.
-
-- [ ] **Member 1:** `Erandy Ramirez`
-- [ ] **Member 2:** `Nestor Rivera`
-- [ ] **Member 3:** `Andrew Parry`
-- [ ] **Member 4:** `Karen Mahr`
+- Erandy Ramirez
+- Nestor Rivera
+- Andrew Parry
+- Karen Mahr
 
 ## Technology stack
 
@@ -19,7 +19,7 @@ Replace the placeholders before submitting Week 03.
 - Neon PostgreSQL
 - Neon serverless driver with parameterized SQL queries
 - Versioned SQL migrations (no ORM)
-- Clerk authentication
+- Auth.js v5 (NextAuth) with email and password
 - Vercel deployment
 
 ## Local development
@@ -41,8 +41,7 @@ Create a `.env.local` file when database work begins:
 
 ```env
 DATABASE_URL="your-neon-postgresql-connection-string"
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="your-clerk-publishable-key"
-CLERK_SECRET_KEY="your-clerk-secret-key"
+BETTER_AUTH_SECRET="a-long-random-string"
 ```
 
 Never commit `.env.local` or database credentials.
@@ -57,7 +56,7 @@ This creates the tables from `lib/schema.sql` if they don't exist, then runs eve
 
 ### Recipe API
 
-`GET /api/recipes` returns the catalog as JSON: `{ "recipes": [...], "count": 6 }`.
+`GET /api/recipes` returns the catalog as JSON: `{ "recipes": [...], "count": 20 }`. The ingredient search on the recipes page calls this route from a client component.
 
 - `search`: matches recipe titles, for example `/api/recipes?search=rice`
 - `ingredients`: comma separated, and a recipe must contain all of them, for example `/api/recipes?ingredients=chicken,rice`
@@ -97,16 +96,24 @@ The Week 03 project specification and technical decisions are documented in [spe
 
 ## Deployment
 
-The application will be deployed to Vercel. The Neon `DATABASE_URL` will be configured in Vercel project environment variables before deployment.
+The app is deployed on Vercel at https://mealplanner-indol-two.vercel.app. Every push to `main` deploys to production, and every pull request gets a preview deployment. `DATABASE_URL` and `BETTER_AUTH_SECRET` are set in the Vercel project environment variables.
 
 ## Current status
 
-The project is in its planning and architecture phase for Week 03. Implementation begins in Week 04.
+Working now:
+
+- Sign in and sign out with Auth.js; creating and editing recipes requires sign-in
+- Recipe catalog and recipe details loaded from Neon
+- Ingredient search through `GET /api/recipes`
+- Weekly lunch and dinner planner view
 
 ## Known issues
 
-- Clerk authentication has not yet been configured.
-- Database schema, migrations, and seed data have not yet been implemented.
+- There is no sign-up page yet; accounts are added directly in the database.
+- The recipe create and edit forms do not save to the database yet.
+- The weekly planner still uses a demo recipe and does not save plans (in progress in PR #22).
+- Recipe feedback is only kept in the browser (in progress in PR #21).
+- Seeded recipes do not have images, so cards show a placeholder.
 
 ## Future improvements
 
