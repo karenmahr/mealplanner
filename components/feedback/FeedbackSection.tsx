@@ -1,96 +1,85 @@
+
 'use client';
 
 import { useState } from 'react';
-
 import FeedbackForm from './FeedbackForm';
 import FeedbackItem from './FeedbackItem';
 import StarRating from './StarRating';
+import type { FeedbackRecord } from '@/lib/feedback-db';
 
-type Review = {
-  id: number;
-  author: string;
-  rating: number;
-  comment: string;
-  date: string;
-  timestamp: number;
+type FeedbackSectionProps = {
+  recipeId: string;
+  initialReviews: FeedbackRecord[];
+  isAuthenticated: boolean;
 };
 
-export default function FeedbackSection() {
-  const [reviews, setReviews] = useState<Review[]>([]);
+export default function FeedbackSection({
+  recipeId,
+  initialReviews,
+  isAuthenticated,
+}: FeedbackSectionProps) {
+  const [reviews, setReviews] = useState<FeedbackRecord[]>(initialReviews);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
 
   const averageRating =
     reviews.length > 0
       ? reviews.reduce((total, review) => total + review.rating, 0) /
-        reviews.length
+      reviews.length
       : 0;
 
-  const sortedReviews = [...reviews].sort((a, b) => b.timestamp - a.timestamp);
-
-  function handleSubmit() {
-    if (rating === 0 || !comment.trim()) {
-      return;
-    }
-
-    const now = new Date();
-
-    const newReview: Review = {
-      id: Date.now(),
-      author: 'You',
-      rating,
-      comment: comment.trim(),
-      date: now.toLocaleDateString(),
-      timestamp: now.getTime(),
-    };
-
-    setReviews((currentReviews) => [...currentReviews, newReview]);
-    setRating(0);
-    setComment('');
-  }
+  const sortedReviews = [...reviews].sort(
+    (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)
+  );
 
   return (
-    <section aria-labelledby="feedback-heading" className="mt-10 space-y-8">
-      <div>
-        <h2
-          id="feedback-heading"
-          className="font-display text-2xl font-bold text-[#1F2937]"
-        >
-          Community Reviews
-        </h2>
+    <section className="mt-12">
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold">Community Feedback</h2>
 
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          {reviews.length > 0 ? (
-            <>
-              <StarRating rating={averageRating} />
-              <span className="font-semibold text-[#1F2937]">
-                {averageRating.toFixed(1)} / 5
-              </span>
-              <span className="text-sm text-slate-500">
-                ({reviews.length} {reviews.length === 1 ? 'review' : 'reviews'})
-              </span>
-            </>
-          ) : (
-            <p className="text-sm text-slate-500">
-              No reviews yet. Be the first to share your experience!
-            </p>
-          )}
+        <div className="mt-3 flex items-center gap-3">
+          <StarRating rating={averageRating} />
+          <span className="text-sm text-gray-600">
+            {averageRating.toFixed(1)} ({reviews.length}{' '}
+            {reviews.length === 1 ? 'review' : 'reviews'})
+          </span>
         </div>
       </div>
 
-      <FeedbackForm
-        rating={rating}
-        comment={comment}
-        onRatingChange={setRating}
-        onCommentChange={setComment}
-        onSubmit={handleSubmit}
-      />
+      {isAuthenticated ? (
+        <FeedbackForm
+          recipeId={recipeId}
+          rating={rating}
+          comment={comment}
+          onRatingChange={setRating}
+          onCommentChange={setComment}
+          onReviewSaved={(savedReview) => {
+            setReviews((currentReviews) => {
+              const existingReview = currentReviews.some(
+                (review) => review.id === savedReview.id
+              );
 
-      <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-[#1F2937]">
-          What the community says
-        </h3>
+              if (existingReview) {
+                return currentReviews.map((review) =>
+                  review.id === savedReview.id ? savedReview : review
+                );
+              }
 
+              return [savedReview, ...currentReviews];
+            });
+
+            setRating(0);
+            setComment('');
+          }}
+        />
+      ) : (
+        <p className="mb-8 text-sm text-gray-600">
+          Please <a href="/login" className="font-semibold underline">sign in</a>{' '}
+          to leave a review.
+        </p>
+      )}
+
+      <div className="space-y-6">
         {sortedReviews.length > 0 ? (
           sortedReviews.map((review) => (
             <FeedbackItem
@@ -98,12 +87,12 @@ export default function FeedbackSection() {
               author={review.author}
               rating={review.rating}
               comment={review.comment}
-              date={review.date}
+              date={new Date(review.createdAt).toLocaleDateString()}
             />
           ))
         ) : (
-          <p className="text-sm text-slate-500">
-            Reviews submitted by the community will appear here.
+          <p className="text-sm text-gray-500">
+            No reviews yet. Be the first to share your experience!
           </p>
         )}
       </div>

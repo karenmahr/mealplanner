@@ -1,26 +1,74 @@
+
+'use client';
+
+import { useState } from 'react';
+import { submitFeedback } from '@/lib/feedback-actions';
 import InteractiveStarRating from './InteractiveStarRating';
 
+type SavedFeedback = {
+  id: number;
+  author: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+};
+
 type FeedbackFormProps = {
+  recipeId: string;
   rating: number;
   comment: string;
   onRatingChange: (rating: number) => void;
   onCommentChange: (comment: string) => void;
-  onSubmit: () => void;
+  onReviewSaved: (review: SavedFeedback) => void;
 };
 
 export default function FeedbackForm({
+  recipeId,
   rating,
   comment,
   onRatingChange,
   onCommentChange,
-  onSubmit,
+  onReviewSaved,
 }: FeedbackFormProps) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (isSubmitting || rating === 0 || !comment.trim()) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMessage('');
+    setSuccessMessage('');
+
+    try {
+      const result = await submitFeedback({
+        recipeId,
+        rating,
+        comment,
+      });
+
+      if (!result.success) {
+        setErrorMessage(result.message);
+        return;
+      }
+
+      onReviewSaved(result.feedback);
+      setSuccessMessage('Your review has been saved successfully.');
+    } catch {
+      setErrorMessage('Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <form
-      onSubmit={(event) => {
-        event.preventDefault();
-        onSubmit();
-      }}
+      onSubmit={handleSubmit}
       className="space-y-5 rounded-xl border border-stone-200 bg-white p-6 shadow-sm"
     >
       <div>
@@ -54,16 +102,29 @@ export default function FeedbackForm({
           rows={4}
           required
           maxLength={1000}
-          className="w-full rounded-lg border border-stone-300 p-3 text-sm text-[#1F2937] outline-none transition focus:border-[#2E6F40] focus:ring-2 focus:ring-[#2E6F40]/20"
+          disabled={isSubmitting}
+          className="w-full rounded-lg border border-stone-300 p-3 text-sm text-[#1F2937] outline-none transition focus:border-[#2E6F40] focus:ring-2 focus:ring-[#2E6F40]/20 disabled:opacity-60"
         />
       </div>
 
+      {errorMessage && (
+        <p role="alert" className="text-sm text-red-600">
+          {errorMessage}
+        </p>
+      )}
+
+      {successMessage && (
+        <p role="status" className="text-sm text-green-700">
+          {successMessage}
+        </p>
+      )}
+
       <button
         type="submit"
-        disabled={rating === 0 || !comment.trim()}
+        disabled={isSubmitting || rating === 0 || !comment.trim()}
         className="rounded-lg bg-[#2E6F40] px-5 py-3 font-semibold text-white transition hover:bg-[#245a33] disabled:cursor-not-allowed disabled:opacity-50"
       >
-        Submit review
+        {isSubmitting ? 'Saving review...' : 'Submit review'}
       </button>
     </form>
   );

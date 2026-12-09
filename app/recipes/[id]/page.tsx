@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { auth } from '@/auth';
+import { getFeedbackByRecipeId } from '@/lib/feedback-db';
+
 import DetailsCard from '@/app/components/recipes/DetailsCard';
 import { getRecipeById } from '@/lib/recipes';
 import FeedbackSection from '@/components/feedback/FeedbackSection';
@@ -15,9 +18,12 @@ export default async function RecipeDetailsPage({
   const { id } = await params;
   const recipe = await getRecipeById(id);
 
-  if (!recipe) {
-    notFound();
-  }
+  if (!recipe) notFound();
+
+  const [initialReviews, session] = await Promise.all([
+    getFeedbackByRecipeId(id),
+    auth(),
+  ]);
 
   return (
     <main className="page-shell max-w-4xl py-12 sm:py-16">
@@ -37,7 +43,11 @@ export default async function RecipeDetailsPage({
       </div>
       <DetailsCard recipe={recipe} />
 
-      <FeedbackSection />
+      <FeedbackSection
+        recipeId={id}
+        initialReviews={initialReviews}
+        isAuthenticated={Boolean(session?.user?.id)}
+      />
     </main>
   );
 }
