@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 export type ButtonVariant =
-  'primary' | 'secondary' | 'danger' | 'danger-outline' | 'quiet';
+  'primary' | 'secondary' | 'danger' | 'danger-outline' | 'quiet' | 'inverse';
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
@@ -14,6 +14,7 @@ const variantClassNames: Record<ButtonVariant, string> = {
   danger: 'button-danger',
   'danger-outline': 'button-danger-outline',
   quiet: 'button-quiet',
+  inverse: 'button-inverse',
 };
 
 export function Button({

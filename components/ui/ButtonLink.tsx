@@ -15,6 +15,7 @@ const variantClassNames: Record<ButtonVariant, string> = {
   danger: 'button-danger',
   'danger-outline': 'button-danger-outline',
   quiet: 'button-quiet',
+  inverse: 'button-inverse',
 };
 
 export function ButtonLink({

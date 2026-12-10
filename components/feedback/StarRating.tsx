@@ -9,7 +9,7 @@ export default function StarRating({ rating }: StarRatingProps) {
     <span
       role="img"
       aria-label={`${normalizedRating} out of 5 stars`}
-      className="inline-flex gap-1 text-[#E07A5F]"
+      className="inline-flex gap-1 text-[#9A3412]"
     >
       {Array.from({ length: 5 }, (_, index) => (
         <span key={index} aria-hidden="true">

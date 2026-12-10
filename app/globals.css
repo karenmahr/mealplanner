@@ -91,15 +91,15 @@ body {
   }
 
   .button-danger-outline {
-    border: 1px solid #b91c1c;
+    border: 1px solid #991b1b;
     background: white;
-    color: #b91c1c;
+    color: #991b1b;
   }
 
   .button-danger-outline:hover {
-    border-color: #991b1b;
+    border-color: #7f1d1d;
     background: #fef2f2;
-    color: #991b1b;
+    color: #7f1d1d;
   }
 
   .button-quiet {
@@ -110,6 +110,16 @@ body {
   .button-quiet:hover {
     background: #edf7ef;
     color: #1b4527;
+  }
+
+  .button-inverse {
+    background: white;
+    color: #1f2937;
+  }
+
+  .button-inverse:hover {
+    background: #edf7ef;
+    color: #1f2937;
   }
 
   .text-link {

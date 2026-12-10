@@ -130,10 +130,7 @@ export default function Home() {
               your routine.
             </p>
           </div>
-          <ButtonLink
-            className="w-fit bg-white text-[#1F2937] hover:bg-[#edf7ef]"
-            href="/recipes"
-          >
+          <ButtonLink className="w-fit" href="/recipes" variant="inverse">
             Get started
           </ButtonLink>
         </div>
