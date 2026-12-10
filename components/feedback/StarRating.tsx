@@ -13,7 +13,7 @@ export default function StarRating({ rating }: StarRatingProps) {
     >
       {Array.from({ length: 5 }, (_, index) => (
         <span key={index} aria-hidden="true">
-          {index < normalizedRating ? '★' : '☆'}
+          {index < normalizedRating ? '\u2605' : '\u2606'}
         </span>
       ))}
     </span>
