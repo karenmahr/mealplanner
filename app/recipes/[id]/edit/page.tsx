@@ -5,6 +5,7 @@ import RecipeForm from '@/components/recipes/RecipeForm';
 import { isRecipeOwner } from '@/lib/current-user';
 import { updateRecipe } from '@/lib/recipe-actions';
 import { getRecipeById } from '@/lib/recipes';
+import { BackLink } from '@/components/ui/BackLink';
 import { TextLink } from '@/components/ui/TextLink';
 
 type EditRecipePageProps = {
@@ -38,9 +39,9 @@ export default async function EditRecipePage({ params }: EditRecipePageProps) {
 
   return (
     <main className="page-shell max-w-3xl py-12 sm:py-16">
-      <TextLink className="mb-6 inline-flex" href={`/recipes/${recipe.id}`}>
-        ← Back to recipe
-      </TextLink>
+      <BackLink className="mb-6" href={`/recipes/${recipe.id}`}>
+        Recipe details
+      </BackLink>
       <RecipeForm
         action={updateRecipe.bind(null, recipe.id)}
         cancelHref={`/recipes/${recipe.id}`}
