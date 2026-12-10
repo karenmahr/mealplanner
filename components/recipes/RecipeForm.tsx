@@ -170,7 +170,7 @@ function IngredientFields({ defaultValue, error }: IngredientFieldsProps) {
       <legend className="font-semibold text-[#1F2937]">
         Ingredients <span aria-hidden="true">*</span>
       </legend>
-      <p className="mt-2 text-sm text-slate-500">
+      <p className="mt-2 text-sm text-slate-600">
         Add each ingredient and the amount needed for this recipe.
       </p>
       <input
@@ -325,7 +325,7 @@ function Field({
         </p>
       ) : null}
       {helpText ? (
-        <p className="mt-2 text-sm text-slate-500">{helpText}</p>
+        <p className="mt-2 text-sm text-slate-600">{helpText}</p>
       ) : null}
     </div>
   );

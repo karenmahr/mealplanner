@@ -22,7 +22,7 @@ export default function PreviewCard({ recipe }: PreviewCardProps) {
         <RecipeImagePlaceholder className="h-52 w-full" />
       )}
       <div className="space-y-3 p-5">
-        <p className="text-sm font-semibold text-[#2E6F40]">
+        <p className="text-sm font-semibold text-[#245A33]">
           {recipe.prepTimeMinutes} minutes
         </p>
         <h2 className="font-display text-2xl font-bold text-[#1F2937]">
@@ -30,7 +30,7 @@ export default function PreviewCard({ recipe }: PreviewCardProps) {
         </h2>
         <p className="text-sm leading-6 text-slate-600">{recipe.description}</p>
         {recipe.ingredients.length > 0 ? (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-600">
             {recipe.ingredients.map((ingredient) => ingredient.name).join(', ')}
           </p>
         ) : null}

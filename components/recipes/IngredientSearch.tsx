@@ -140,7 +140,7 @@ export default function IngredientSearch() {
         <ul aria-label="Selected ingredients" className="flex flex-wrap gap-2">
           {tags.map((tag) => (
             <li
-              className="flex items-center gap-1 rounded-full bg-[#edf7ef] py-1 pl-3 pr-1 text-sm font-semibold text-[#2E6F40]"
+              className="flex items-center gap-1 rounded-full bg-[#edf7ef] py-1 pl-3 pr-1 text-sm font-semibold text-[#245A33]"
               key={tag}
             >
               {tag}
@@ -210,7 +210,7 @@ export default function IngredientSearch() {
                     </Link>
                   </h3>
                   {recipe.prepTimeMinutes ? (
-                    <p className="mt-1 text-sm text-[#2E6F40]">
+                    <p className="mt-1 text-sm text-[#245A33]">
                       {recipe.prepTimeMinutes} minutes
                     </p>
                   ) : null}
@@ -219,7 +219,7 @@ export default function IngredientSearch() {
                       {recipe.description}
                     </p>
                   ) : null}
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-slate-600">
                     {recipe.ingredients.map((item) => item.name).join(', ')}
                   </p>
                 </li>

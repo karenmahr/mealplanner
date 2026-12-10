@@ -24,7 +24,7 @@ export default function DetailsCard({ recipe }: DetailsCardProps) {
       )}
       <div className="space-y-7 p-6 sm:p-8">
         <div>
-          <p className="mb-2 text-sm font-semibold text-[#2E6F40]">
+          <p className="mb-2 text-sm font-semibold text-[#245A33]">
             {recipe.prepTimeMinutes} minutes
           </p>
           <h1 className="font-display text-3xl font-bold text-[#1F2937] sm:text-4xl">

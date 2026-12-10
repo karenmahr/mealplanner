@@ -32,7 +32,7 @@ export default function Home() {
     <main className="page-shell py-12 sm:py-16 lg:py-20">
       <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#2E6F40]">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#245A33]">
             Meal Planner
           </p>
           <h1 className="mt-4 font-display text-5xl font-bold tracking-tight text-[#1F2937] sm:text-6xl">
@@ -53,7 +53,7 @@ export default function Home() {
 
         <section
           aria-label="Example weekly meal plan"
-          className="rounded-2xl border border-[#2E6F40]/20 bg-[#edf7ef] p-5 shadow-sm sm:p-7"
+          className="rounded-2xl border border-[#245A33]/20 bg-[#edf7ef] p-5 shadow-sm sm:p-7"
         >
           <div className="flex items-center justify-between gap-4">
             <div>
@@ -76,7 +76,7 @@ export default function Home() {
                   {item.day}
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
                     Dinner
                   </p>
                   <p className="mt-0.5 font-semibold text-[#1F2937]">
@@ -91,7 +91,7 @@ export default function Home() {
 
       <section className="mt-16 sm:mt-20" aria-labelledby="benefits-heading">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#2E6F40]">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#245A33]">
             Built for everyday cooking
           </p>
           <h2
@@ -107,7 +107,7 @@ export default function Home() {
               className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"
               key={benefit.number}
             >
-              <span className="text-sm font-bold text-[#2E6F40]">
+              <span className="text-sm font-bold text-[#245A33]">
                 {benefit.number}
               </span>
               <h3 className="mt-5 font-display text-xl font-bold text-[#1F2937]">

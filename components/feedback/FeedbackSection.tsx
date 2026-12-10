@@ -93,7 +93,7 @@ export default function FeedbackSection({
             />
           ))
         ) : (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-600">
             No reviews yet. Be the first to share your experience!
           </p>
         )}

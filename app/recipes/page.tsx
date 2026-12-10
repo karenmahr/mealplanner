@@ -13,7 +13,7 @@ export default async function RecipesPage() {
     <main className="page-shell py-12 sm:py-16">
       <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#2E6F40]">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#245A33]">
             Your collection
           </p>
           <h1 className="font-display mt-2 text-4xl font-bold text-[#1F2937]">

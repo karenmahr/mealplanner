@@ -138,7 +138,7 @@ export default function PlannerGrid({
       </p>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#2E6F40]">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#245A33]">
             Your week
           </p>
           <h1

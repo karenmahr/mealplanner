@@ -22,7 +22,7 @@ export default function FeedbackItem({
             <StarRating rating={rating} />
           </div>
         </div>
-        <span className="text-sm text-slate-500">{date}</span>
+        <span className="text-sm text-slate-600">{date}</span>
       </div>
       <p className="mt-3 text-sm leading-6 text-[#1F2937]">{comment}</p>
     </article>
