@@ -230,4 +230,35 @@ body {
     background: #edf7ef;
     box-shadow: none;
   }
+
+  .mobile-account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: 0.625rem;
+    background: #edf7ef;
+    padding: 0.75rem;
+  }
+
+  .mobile-account .header-avatar {
+    height: 2.25rem;
+    width: 2.25rem;
+    background: white;
+  }
+
+  .mobile-account .header-profile-label {
+    font-size: 0.6875rem;
+  }
+
+  .mobile-auth-controls form {
+    display: flex;
+  }
+
+  .mobile-account .button-quiet {
+    min-height: 2.25rem;
+    border: 1px solid #245a33;
+    background: white;
+    padding-inline: 0.75rem;
+  }
 }

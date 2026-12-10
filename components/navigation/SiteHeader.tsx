@@ -95,12 +95,16 @@ export default function SiteHeader({
               className="mobile-nav flex-col items-stretch gap-1"
               onNavigate={closeMenu}
             />
-            <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-3">
-              {isAuthenticated ? <UserProfile userName={userName!} /> : null}
-              <div className="flex flex-wrap items-center gap-1">
+            {isAuthenticated ? (
+              <div className="mobile-account mt-3 border-t border-stone-200 pt-3">
+                <UserProfile userName={userName!} />
+                <div className="mobile-auth-controls">{authControls}</div>
+              </div>
+            ) : (
+              <div className="mt-3 flex flex-wrap items-center gap-1 border-t border-stone-200 pt-3">
                 {authControls}
               </div>
-            </div>
+            )}
           </div>
         ) : null}
       </div>
