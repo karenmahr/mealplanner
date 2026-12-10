@@ -2,28 +2,28 @@ import PlannerGrid from '@/components/planner/PlannerGrid';
 import { auth } from '@/auth';
 import { getCatalogRecipes } from '@/lib/recipes-db';
 import { getWeeklyMealPlan } from '@/lib/meal-plan-actions';
+import {
+  getCurrentWeekStartDate,
+  isValidWeekStartDate,
+} from '@/lib/planner-week';
 import { redirect } from 'next/navigation';
 
-function getCurrentWeekStartDate() {
-  // Use Mexico City time to keep the planner's weekly dates consistent.
-  const today = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Mexico_City',
-  }).format(new Date());
+type PlannerPageProps = {
+  searchParams: Promise<{ week?: string | string[] }>;
+};
 
-  const date = new Date(`${today}T00:00:00.000Z`);
-  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
-
-  return date.toISOString().slice(0, 10);
-}
-
-export default async function PlannerPage() {
+export default async function PlannerPage({ searchParams }: PlannerPageProps) {
   const session = await auth();
 
   if (!session?.user?.id) {
     redirect('/login');
   }
 
-  const weekStartDate = getCurrentWeekStartDate();
+  const { week } = await searchParams;
+  const weekStartDate =
+    typeof week === 'string' && isValidWeekStartDate(week)
+      ? week
+      : getCurrentWeekStartDate();
 
   const [catalogRecipes, planResult] = await Promise.all([
     getCatalogRecipes({ search: null, ingredients: [] }),
@@ -34,17 +34,16 @@ export default async function PlannerPage() {
     throw new Error(planResult.error);
   }
 
-  const recipes = catalogRecipes.map(
-    ({ id, title, prepTimeMinutes }) => ({
-      id,
-      title,
-      prepTimeMinutes: prepTimeMinutes ?? 0,
-    })
-  );
+  const recipes = catalogRecipes.map(({ id, title, prepTimeMinutes }) => ({
+    id,
+    title,
+    prepTimeMinutes: prepTimeMinutes ?? 0,
+  }));
 
   return (
     <main className="page-shell py-12 sm:py-16">
       <PlannerGrid
+        key={weekStartDate}
         recipes={recipes}
         weekStartDate={weekStartDate}
         initialEntries={planResult.data}

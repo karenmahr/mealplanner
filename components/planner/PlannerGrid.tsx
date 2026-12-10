@@ -1,9 +1,9 @@
-
 'use client';
 
 import { useState } from 'react';
 
 import DayColumn from '@/components/planner/DayColumn';
+import WeekNavigation from '@/components/planner/WeekNavigation';
 import {
   assignMealPlanEntry,
   clearMealPlanEntry,
@@ -156,6 +156,8 @@ export default function PlannerGrid({
           {days.length * 2} meal slots
         </p>
       </div>
+
+      <WeekNavigation weekStartDate={weekStartDate} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {days.map((day) => (
