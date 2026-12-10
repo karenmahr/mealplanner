@@ -3,6 +3,7 @@
 import { useActionState, useState } from 'react';
 
 import { deleteRecipe, type RecipeFormState } from '@/lib/recipe-actions';
+import { Button } from '@/components/ui/Button';
 
 type DeleteRecipeButtonProps = {
   recipeId: string;
@@ -20,34 +21,30 @@ export default function DeleteRecipeButton({
 
   if (!isConfirming) {
     return (
-      <button
-        className="font-semibold text-red-700 underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-red-700"
+      <Button
         onClick={() => setIsConfirming(true)}
         type="button"
+        variant="danger-outline"
       >
         Delete recipe
-      </button>
+      </Button>
     );
   }
 
   return (
     <form action={formAction} className="flex flex-wrap items-center gap-3">
       <span className="text-sm text-slate-700">Delete this recipe?</span>
-      <button
-        className="rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2 disabled:opacity-60"
-        disabled={isPending}
-        type="submit"
-      >
+      <Button disabled={isPending} type="submit" variant="danger">
         {isPending ? 'Deleting...' : 'Yes, delete'}
-      </button>
-      <button
-        className="text-sm font-semibold text-slate-700 underline underline-offset-4"
+      </Button>
+      <Button
         disabled={isPending}
         onClick={() => setIsConfirming(false)}
         type="button"
+        variant="secondary"
       >
         Cancel
-      </button>
+      </Button>
       {state.message ? (
         <p className="w-full text-sm text-red-700" role="alert">
           {state.message}

@@ -241,14 +241,14 @@ Initial MVP routes: `/`, `/login`, `/recipes`, `/recipes/[id]`, `/dashboard`, an
 
 ### Design System
 
-| Token | Value | Use |
-| --- | --- | --- |
-| Background | `#FAF9F6` Warm Alabaster | Main page surface |
-| Primary | `#2E6F40` Sage Basil Green | Primary actions and active states |
-| Secondary | `#E07A5F` Warm Terracotta | Match badges, accents, and star ratings |
-| Ink | `#1F2937` Charcoal Ink | Headings, body copy, icons, and footer contrast |
-| Display font | Plus Jakarta Sans | Logo, page headings, and recipe titles |
-| Body font | Inter | Body copy, forms, ingredients, and buttons |
+| Token        | Value                      | Use                                             |
+| ------------ | -------------------------- | ----------------------------------------------- |
+| Background   | `#FAF9F6` Warm Alabaster   | Main page surface                               |
+| Primary      | `#2E6F40` Sage Basil Green | Primary actions and active states               |
+| Secondary    | `#E07A5F` Warm Terracotta  | Match badges, accents, and star ratings         |
+| Ink          | `#1F2937` Charcoal Ink     | Headings, body copy, icons, and footer contrast |
+| Display font | Plus Jakarta Sans          | Logo, page headings, and recipe titles          |
+| Body font    | Inter                      | Body copy, forms, ingredients, and buttons      |
 
 Use Tailwind CSS for responsive styling. Keep a consistent spacing scale (4, 8, 12, 16, 24, 32, 48 px), a centered content container, recipe/planner/feedback cards with rounded corners and subtle borders or shadows, and a one-column mobile layout that expands to multi-column grids on larger screens. Forms use visible labels and consistent validation, disabled, loading, and error states. Every interactive control has hover and visible keyboard-focus states.
 

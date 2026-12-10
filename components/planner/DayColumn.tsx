@@ -1,4 +1,3 @@
-
 import MealSlot from '@/components/planner/MealSlot';
 import type { MealType, PlannerRecipe } from '@/types';
 

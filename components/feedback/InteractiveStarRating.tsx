@@ -23,7 +23,7 @@ export default function InteractiveStarRating({
             onClick={() => onRatingChange(value)}
             aria-label={`${value} out of 5 stars`}
             aria-pressed={rating === value}
-            className="text-3xl text-[#E07A5F] transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2"
+            className="text-3xl text-[#7C2D12] transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#245A33] focus:ring-offset-2"
           >
             {value <= rating ? '\u2605' : '\u2606'}
           </button>

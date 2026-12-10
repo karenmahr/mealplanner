@@ -1,8 +1,8 @@
-
 'use client';
 
 import { useState } from 'react';
 import { submitFeedback } from '@/lib/feedback-actions';
+import { Button } from '@/components/ui/Button';
 import InteractiveStarRating from './InteractiveStarRating';
 
 type SavedFeedback = {
@@ -119,13 +119,12 @@ export default function FeedbackForm({
         </p>
       )}
 
-      <button
+      <Button
         type="submit"
         disabled={isSubmitting || rating === 0 || !comment.trim()}
-        className="rounded-lg bg-[#2E6F40] px-5 py-3 font-semibold text-white transition hover:bg-[#245a33] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isSubmitting ? 'Saving review...' : 'Submit review'}
-      </button>
+      </Button>
     </form>
   );
 }

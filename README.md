@@ -54,22 +54,23 @@ npm run db:seed
 
 This creates the tables from `lib/schema.sql` if they don't exist, then runs every file in `db/seeds` in order. It is safe to run more than once.
 
-### Weekly meal planner migration
+### Migrations for an existing database
 
-After seeding the database, run the weekly meal planner migration:
+After seeding a new database, run the weekly meal planner migration:
 
 ```bash
 npm run db:migrate:weekly
 ```
-This creates the schedule_weeks and meal_plan_entries tables required by the weekly planner.
 
-Make sure your DATABASE_URL in .env.local points to your Neon PostgreSQL database before running the migration.
+This creates the `schedule_weeks` and `meal_plan_entries` tables required by the weekly planner.
 
-Run this command once when setting up a new database, before accessing /planner.
+For an existing Neon database, run each pending SQL file in `db/migrations/` once through the Neon SQL Editor. In particular, `003_recipe_image_urls.sql` fills only blank catalog image URLs and does not replace a user-provided image. Merging a pull request does **not** execute SQL migrations automatically.
+
+Make sure `DATABASE_URL` in `.env.local` points to the intended Neon database before running a migration.
 
 ### Recipe API
 
-`GET /api/recipes` returns the catalog as JSON: `{ "recipes": [...], "count": 20 }`. The ingredient search on the recipes page calls this route from a client component.
+`GET /api/recipes` returns the catalog as JSON: `{ "recipes": [...], "count": number }`. The ingredient search on the recipes page calls this route from a client component.
 
 - `search`: matches recipe titles, for example `/api/recipes?search=rice`
 - `ingredients`: comma separated, and a recipe must contain all of them, for example `/api/recipes?ingredients=chicken,rice`
@@ -83,20 +84,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in a browser.
 
-## Planned MVP
-
-- Authentication and protected user workspace
-- Recipe catalog and ingredient-based filtering
-- Recipe detail pages
-- Custom recipe create, read, update, and delete workflows
-- Weekly lunch and dinner planner
-- Responsive and accessible interface
-
-Recipe feedback and ratings will be added after the core MVP is stable.
-
 ## Project conventions
 
-- Application code lives in the root-level `app/`, `components/`, `lib/`, and `types/` directories.
+- `app/` contains routes and Next.js file conventions; reusable UI lives in `components/`.
+- `components/auth`, `components/recipes`, `components/planner`, and `components/feedback` group UI by feature.
 - Database access runs only on the server.
 - Database queries use parameterized SQL through the Neon serverless driver.
 - SQL schema changes are stored as versioned migration files.
@@ -115,26 +106,24 @@ The app is deployed on Vercel at https://mealplanner-indol-two.vercel.app. Every
 
 Working now:
 
-- Sign in and sign out with Auth.js; creating and editing recipes requires sign-in
+- Sign up, sign in, and sign out with Auth.js; creating, editing, deleting recipes and using the planner require sign-in
 - Recipe catalog and recipe details loaded from Neon
-- Ingredient search through `GET /api/recipes`
-- Weekly lunch and dinner planner view
+- Ingredient search through `GET /api/recipes`, including keyboard-accessible tags
+- Recipe create, edit, and delete workflows, including ingredients and quantities
+- Recipe ratings and feedback persisted in Neon
+- Weekly lunch and dinner planner with per-user persistence
 
 ## Known issues
 
-- There is no sign-up page yet; accounts are added directly in the database.
-- The recipe create and edit forms do not save to the database yet.
-- The weekly planner still uses a demo recipe and does not save plans (in progress in PR #22).
-- Recipe feedback is only kept in the browser (in progress in PR #21).
-- Seeded recipes do not have images, so cards show a placeholder.
+- The production Neon owner must run pending SQL migration files manually; a deployment cannot do this automatically.
+- Existing catalog images remain placeholders until `003_recipe_image_urls.sql` is run on production.
 
 ## Future improvements
 
-- Recipe ratings and feedback persistence
 - Saved/favorite recipes
 - Advanced recipe filtering
 - Meal recommendations and meal swapping
 
 ### Database Migrations
 
-If you are updating an existing Neon database instead of creating a fresh one from the base schema, copy and run the SQL inside `db/migrations/rename_password_to_password_hash.sql` in the Neon SQL Editor before starting the application.
+If you are updating an existing Neon database instead of creating a fresh one from the base schema, apply the pending SQL files in `db/migrations/` in their documented order through the Neon SQL Editor.

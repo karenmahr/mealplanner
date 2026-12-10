@@ -1,5 +1,7 @@
 'use client';
 
+import { Button } from '@/components/ui/Button';
+
 type PlannerErrorProps = {
   error: Error & { digest?: string };
   retry: () => void;
@@ -16,13 +18,9 @@ export default function PlannerError({ retry }: PlannerErrorProps) {
           Please try again. If the problem continues, return to your recipes and
           try later.
         </p>
-        <button
-          className="mt-6 rounded-lg bg-[#2E6F40] px-5 py-3 font-semibold text-white transition hover:bg-[#245a33] focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2"
-          onClick={retry}
-          type="button"
-        >
+        <Button className="mt-6" onClick={retry} type="button">
           Try again
-        </button>
+        </Button>
       </section>
     </main>
   );

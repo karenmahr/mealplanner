@@ -38,42 +38,42 @@ FROM (
     (
       'Chicken Fried Rice',
       'Leftover rice, chicken, and frozen vegetables fried together with soy sauce.',
-      NULL,
+      'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1200&q=80',
       'Dice and brown the chicken in a large pan. Add the garlic and frozen vegetables and cook until hot. Push everything to the side, scramble the eggs, then stir in the cold rice and soy sauce. Cook until the rice is hot and a little crispy.',
       25
     ),
     (
       'Loaded Baked Potatoes',
       'Baked potatoes topped with seasoned beef and melted cheddar.',
-      NULL,
+      'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80',
       'Bake the potatoes at 400 F for about 50 minutes, until soft. Brown the ground beef with the onion. Split the potatoes, top with the beef and cheese, and bake 5 more minutes to melt the cheese.',
       60
     ),
     (
       'One Pot Tomato Pasta',
       'Pasta cooked right in a garlic tomato sauce, so there is only one pot to wash.',
-      NULL,
+      'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=1200&q=80',
       'Soften the onion and garlic in olive oil. Add the canned tomatoes, the dry pasta, and enough water to cover. Simmer, stirring often, until the pasta is tender and the sauce is thick, about 15 minutes.',
       25
     ),
     (
       'Black Bean Burrito Bowls',
       'Rice bowls with black beans, corn, salsa, and cheese.',
-      NULL,
+      'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80',
       'Cook the rice. Warm the black beans and corn together. Fill bowls with rice, then beans and corn, and top with salsa and cheddar cheese. Serve with warm tortillas on the side.',
       30
     ),
     (
       'Chicken and Potato Soup',
       'A filling soup made from cheap pantry vegetables and chicken broth.',
-      NULL,
+      'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80',
       'Soften the onion, carrots, and celery in olive oil. Add diced potatoes, diced chicken thighs, and chicken broth. Simmer until the potatoes are soft and the chicken is cooked through, about 25 minutes.',
       40
     ),
     (
       'Beef and Rice Skillet',
       'Ground beef, rice, and tomatoes cooked together in one skillet.',
-      NULL,
+      'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80',
       'Brown the ground beef with the onion and garlic. Stir in the rice, canned tomatoes, and water. Cover and simmer for 20 minutes, until the rice is tender. Top with cheddar cheese.',
       35
     )
@@ -123,3 +123,11 @@ FROM (
 JOIN recipe r ON r.title = v.recipe_title
 JOIN ingredient i ON i.name = v.ingredient_name
 ON CONFLICT (recipe_id, ingredient_id) DO NOTHING;
+
+-- Feedback gives a fresh local database a visible example on recipe details.
+INSERT INTO feedback (rating, comment, user_id, recipe_id)
+SELECT 5, 'Easy, filling, and great for using pantry staples.', u.id, r.id
+FROM users u
+JOIN recipe r ON r.title = 'Chicken Fried Rice'
+WHERE u.email = 'catalog@mealplanner.local'
+ON CONFLICT (user_id, recipe_id) DO NOTHING;

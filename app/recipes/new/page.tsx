@@ -1,7 +1,8 @@
 import { redirect } from 'next/navigation';
 
 import { auth } from '@/auth';
-import RecipeForm from '@/app/components/recipes/RecipeForm';
+import RecipeForm from '@/components/recipes/RecipeForm';
+import { BackLink } from '@/components/ui/BackLink';
 import { createRecipe } from '@/lib/recipe-actions';
 
 export default async function NewRecipePage() {
@@ -13,7 +14,10 @@ export default async function NewRecipePage() {
 
   return (
     <main className="page-shell max-w-3xl py-12 sm:py-16">
-      <RecipeForm action={createRecipe} mode="create" />
+      <BackLink className="mb-6" href="/recipes">
+        All recipes
+      </BackLink>
+      <RecipeForm action={createRecipe} cancelHref="/recipes" mode="create" />
     </main>
   );
 }

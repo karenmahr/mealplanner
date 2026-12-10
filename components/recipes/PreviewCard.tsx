@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import Link from 'next/link';
-
 import type { Recipe } from '@/types';
+import { ButtonLink } from '@/components/ui/ButtonLink';
+import RecipeImagePlaceholder from './RecipeImagePlaceholder';
 
 type PreviewCardProps = {
   recipe: Recipe;
@@ -19,22 +19,28 @@ export default function PreviewCard({ recipe }: PreviewCardProps) {
           width={640}
         />
       ) : (
-        <div aria-hidden="true" className="h-52 w-full bg-[#edf7ef]" />
+        <RecipeImagePlaceholder className="h-52 w-full" />
       )}
       <div className="space-y-3 p-5">
-        <p className="text-sm font-semibold text-[#2E6F40]">
+        <p className="text-sm font-semibold text-[#245A33]">
           {recipe.prepTimeMinutes} minutes
         </p>
         <h2 className="font-display text-2xl font-bold text-[#1F2937]">
           {recipe.title}
         </h2>
         <p className="text-sm leading-6 text-slate-600">{recipe.description}</p>
-        <Link
-          className="inline-flex font-semibold text-[#2E6F40] underline underline-offset-4"
+        {recipe.ingredients.length > 0 ? (
+          <p className="text-sm text-slate-600">
+            {recipe.ingredients.map((ingredient) => ingredient.name).join(', ')}
+          </p>
+        ) : null}
+        <ButtonLink
+          className="w-fit"
           href={`/recipes/${recipe.id}`}
+          variant="secondary"
         >
           View recipe
-        </Link>
+        </ButtonLink>
       </div>
     </article>
   );

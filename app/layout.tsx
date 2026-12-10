@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import './globals.css';
 import { SessionProvider } from 'next-auth/react';
-import { Suspense } from "react";
+import { Suspense } from 'react';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
-import { SignOutButton } from '@/app/components/sign-out-button';
-import Link from 'next/link';
+import { SignOutButton } from '@/components/auth/SignOutButton';
+import SiteHeader from '@/components/navigation/SiteHeader';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { auth } from '@/auth';
 
 const inter = Inter({
@@ -22,54 +23,32 @@ export const metadata: Metadata = {
   description: 'A personal recipe collection and meal planner.',
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const session = await auth();
   return (
     <html lang="en">
-      <body>
+      <body className={`${inter.variable} ${plusJakartaSans.variable}`}>
         <SessionProvider>
           <Suspense fallback={<header className="h-16 border-b bg-white" />}>
-            <header className="min-h-16 border-b bg-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-                <Link href="/" className="font-bold text-lg">
-                  Meal Planner
-                </Link>
-                <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium">
-                  <Link href="/recipes" className="text-[#1F2937] hover:text-[#2E6F40] hover:underline">
-                    Recipes
-                  </Link>
-                  <Link href="/planner" className="text-[#1F2937] hover:text-[#2E6F40] hover:underline">
-                    Planner
-                  </Link>
-                </nav>
-              </div>
-
-              <div className="flex items-center gap-4">
-                {session?.user ? (
-                  <>
-                    <span className="text-sm text-gray-600">
-                      {session.user.name}
-                    </span>
-                    <SignOutButton />
-                  </>
+            <SiteHeader
+              authControls={
+                session?.user ? (
+                  <SignOutButton />
                 ) : (
                   <>
-                    <Link
-                      href="/login"
-                      className="text-sm font-medium text-[#2E6F40] hover:underline"
-                    >
+                    <ButtonLink href="/login" variant="quiet">
                       Sign In
-                    </Link>
-                    <Link
-                      href="/signup"
-                      className="rounded-lg bg-[#2E6F40] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#245a33]"
-                    >
-                      Sign Up
-                    </Link>
+                    </ButtonLink>
+                    <ButtonLink href="/signup">Sign Up</ButtonLink>
                   </>
-                )}
-              </div>
-            </header>
+                )
+              }
+              userName={session?.user?.name}
+            />
           </Suspense>
           {children}
         </SessionProvider>

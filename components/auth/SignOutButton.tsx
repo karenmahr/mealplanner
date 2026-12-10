@@ -1,4 +1,5 @@
 import { signOut } from '@/auth';
+import { Button } from '@/components/ui/Button';
 
 export function SignOutButton() {
   return (
@@ -8,7 +9,9 @@ export function SignOutButton() {
         await signOut({ redirectTo: '/' });
       }}
     >
-      <button type="submit">Sign Out</button>
+      <Button type="submit" variant="quiet">
+        Sign Out
+      </Button>
     </form>
   );
 }

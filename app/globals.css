@@ -28,3 +28,237 @@ body {
   width: min(100% - 2rem, 72rem);
   margin-inline: auto;
 }
+
+@layer components {
+  .button-base {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+    font-family: var(--font-inter), Arial, sans-serif;
+  }
+
+  .button-base:focus-visible,
+  .nav-link:focus-visible,
+  .text-link:focus-visible,
+  .back-link:focus-visible {
+    outline: 2px solid #245a33;
+    outline-offset: 2px;
+  }
+
+  .button-primary {
+    background: #245a33;
+    color: white;
+  }
+
+  .button-primary:hover {
+    background: #245a33;
+  }
+
+  .button-secondary {
+    border: 1px solid #245a33;
+    background: white;
+    color: #245a33;
+  }
+
+  .button-secondary:hover {
+    border-color: #245a33;
+    background: #edf7ef;
+    color: #245a33;
+  }
+
+  .button-danger {
+    background: #b91c1c;
+    color: white;
+  }
+
+  .button-danger:hover {
+    background: #991b1b;
+  }
+
+  .button-danger-outline {
+    border: 1px solid #991b1b;
+    background: white;
+    color: #991b1b;
+  }
+
+  .button-danger-outline:hover {
+    border-color: #7f1d1d;
+    background: #fef2f2;
+    color: #7f1d1d;
+  }
+
+  .button-quiet {
+    background: transparent;
+    color: #245a33;
+  }
+
+  .button-quiet:hover {
+    background: #edf7ef;
+    color: #1b4527;
+  }
+
+  .button-inverse {
+    background: white;
+    color: #1f2937;
+  }
+
+  .button-inverse:hover {
+    background: #edf7ef;
+    color: #1f2937;
+  }
+
+  .button-base:disabled {
+    cursor: not-allowed;
+    background: #e2e8f0;
+    color: #1f2937;
+    opacity: 1;
+  }
+
+  .text-link {
+    color: #245a33;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-family: var(--font-inter), Arial, sans-serif;
+  }
+
+  .text-link:hover {
+    color: #245a33;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: #245a33;
+    font-family: var(--font-inter), Arial, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 150ms;
+  }
+
+  .back-link:hover {
+    color: #1b4527;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nav-link {
+    padding-block: 0.5rem;
+    color: #1f2937;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: var(--font-inter), Arial, sans-serif;
+    transition:
+      box-shadow 150ms,
+      color 150ms;
+  }
+
+  .nav-link:hover {
+    color: #245a33;
+  }
+
+  .nav-link-active {
+    box-shadow: inset 0 -2px 0 #245a33;
+    color: #245a33;
+  }
+
+  .menu-toggle {
+    min-height: 2.5rem;
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .header-profile {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .header-avatar {
+    display: inline-flex;
+    height: 2rem;
+    width: 2rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #edf7ef;
+    color: #245a33;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .header-profile-label,
+  .header-profile-name {
+    display: block;
+    line-height: 1.15;
+  }
+
+  .header-profile-label {
+    color: #475569;
+    font-size: 0.6875rem;
+  }
+
+  .header-profile-name {
+    max-width: 9rem;
+    overflow: hidden;
+    color: #1f2937;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-nav .nav-link {
+    padding: 0.75rem;
+  }
+
+  .mobile-nav .nav-link-active {
+    border-radius: 0.5rem;
+    background: #edf7ef;
+    box-shadow: none;
+  }
+
+  .mobile-account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: 0.625rem;
+    background: #edf7ef;
+    padding: 0.75rem;
+  }
+
+  .mobile-account .header-avatar {
+    height: 2.25rem;
+    width: 2.25rem;
+    background: white;
+  }
+
+  .mobile-account .header-profile-label {
+    font-size: 0.6875rem;
+  }
+
+  .mobile-auth-controls form {
+    display: flex;
+  }
+
+  .mobile-account .button-quiet {
+    min-height: 2.25rem;
+    border: 1px solid #245a33;
+    background: white;
+    padding-inline: 0.75rem;
+  }
+}

@@ -1,8 +1,10 @@
-
 import type { NextAuthConfig } from 'next-auth';
 
 export const authConfig = {
   secret: process.env.BETTER_AUTH_SECRET,
+  // Auth.js validates the request host before handling credentials callbacks.
+  // This app is deployed only to its configured local/Vercel hosts.
+  trustHost: true,
   pages: {
     signIn: '/login',
   },

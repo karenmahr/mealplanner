@@ -6,3 +6,6 @@ package-lock.json
 pnpm-lock.yaml
 yarn.lock
 .next
+# Repository instructions keep their authored formatting.
+AGENTS.md
+.github/copilot-instructions.md

@@ -6,11 +6,12 @@ import { z } from 'zod';
 
 import { getSignedInUserId } from '@/lib/current-user';
 import { sql } from '@/lib/mealplanner-db';
+type RecipeField = keyof RecipeFields | 'ingredients';
 
 export type RecipeFormState = {
   message?: string;
   values?: Record<string, string>;
-  fieldErrors?: Partial<Record<keyof RecipeFields, string>>;
+  fieldErrors?: Partial<Record<RecipeField, string>>;
 };
 
 const recipeSchema = z.object({
@@ -46,6 +47,24 @@ const recipeSchema = z.object({
 
 type RecipeFields = z.infer<typeof recipeSchema>;
 
+const ingredientsSchema = z
+  .array(
+    z.object({
+      name: z
+        .string()
+        .trim()
+        .min(1, 'Add an ingredient name.')
+        .max(120, 'Ingredient names must be 120 characters or less.'),
+      quantity: z
+        .string()
+        .trim()
+        .min(1, 'Add a quantity for each ingredient.')
+        .max(80, 'Quantities must be 80 characters or less.'),
+    })
+  )
+  .min(1, 'Add at least one ingredient.')
+  .max(30, 'A recipe can have up to 30 ingredients.');
+
 const idSchema = z.string().regex(/^[1-9]\d*$/);
 
 // Sent back on errors so the form keeps what the user typed.
@@ -66,13 +85,39 @@ function parseRecipe(formData: FormData) {
     prepTimeMinutes: formData.get('prepTimeMinutes') ?? '',
   });
 
-  if (parsed.success) return { ok: true as const, data: parsed.data };
+  let rawIngredients: unknown;
+  try {
+    rawIngredients = JSON.parse(String(formData.get('ingredients') ?? '[]'));
+  } catch {
+    rawIngredients = [];
+  }
+  const parsedIngredients = ingredientsSchema.safeParse(rawIngredients);
+
+  if (parsed.success && parsedIngredients.success) {
+    const ingredients = parsedIngredients.data.map((ingredient) => ({
+      name: ingredient.name.toLowerCase().replace(/\s+/g, ' '),
+      quantity: ingredient.quantity,
+    }));
+    const uniqueNames = new Set(
+      ingredients.map((ingredient) => ingredient.name)
+    );
+
+    if (uniqueNames.size === ingredients.length) {
+      return { ok: true as const, data: parsed.data, ingredients };
+    }
+  }
 
   const fieldErrors: RecipeFormState['fieldErrors'] = {};
-  for (const issue of parsed.error.issues) {
-    const field = issue.path[0] as keyof RecipeFields;
-    fieldErrors[field] ??= issue.message;
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      const field = issue.path[0] as keyof RecipeFields;
+      fieldErrors[field] ??= issue.message;
+    }
   }
+  fieldErrors.ingredients ??= parsedIngredients.success
+    ? 'Each ingredient can only be added once.'
+    : (parsedIngredients.error.issues[0]?.message ??
+      'Add the recipe ingredients.');
   return { ok: false as const, fieldErrors };
 }
 
@@ -94,13 +139,33 @@ export async function createRecipe(
 
   const { title, description, imageUrl, instructions, prepTimeMinutes } =
     parsed.data;
+  const ingredients = parsed.ingredients;
   let newId: number;
 
   try {
     const rows = (await sql`
-      INSERT INTO recipe (title, description, image_url, instructions, prep_time_minutes, user_id)
-      VALUES (${title}, ${description}, ${imageUrl || null}, ${instructions}, ${prepTimeMinutes}, ${userId})
-      RETURNING id
+      WITH new_recipe AS (
+        INSERT INTO recipe (title, description, image_url, instructions, prep_time_minutes, user_id)
+        VALUES (${title}, ${description}, ${imageUrl || null}, ${instructions}, ${prepTimeMinutes}, ${userId})
+        RETURNING id
+      ), ingredient_rows AS (
+        SELECT name, quantity
+        FROM jsonb_to_recordset(${JSON.stringify(ingredients)}::jsonb)
+          AS input(name text, quantity text)
+      ), known_ingredients AS (
+        INSERT INTO ingredient (name)
+        SELECT name FROM ingredient_rows
+        ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name
+        RETURNING id, name
+      ), saved_ingredients AS (
+        INSERT INTO ingredients (recipe_id, ingredient_id, quantity)
+        SELECT new_recipe.id, known_ingredients.id, ingredient_rows.quantity
+        FROM new_recipe
+        JOIN ingredient_rows ON TRUE
+        JOIN known_ingredients ON known_ingredients.name = ingredient_rows.name
+        RETURNING recipe_id
+      )
+      SELECT id FROM new_recipe
     `) as { id: number }[];
     newId = rows[0].id;
   } catch (error) {
@@ -134,18 +199,42 @@ export async function updateRecipe(
 
   const { title, description, imageUrl, instructions, prepTimeMinutes } =
     parsed.data;
+  const ingredients = parsed.ingredients;
 
   try {
     // The user_id check means people can only change their own recipes.
     const rows = (await sql`
-      UPDATE recipe
-      SET title = ${title},
-          description = ${description},
-          image_url = ${imageUrl || null},
-          instructions = ${instructions},
-          prep_time_minutes = ${prepTimeMinutes}
-      WHERE id = ${Number(recipeId)} AND user_id = ${userId}
-      RETURNING id
+      WITH updated_recipe AS (
+        UPDATE recipe
+        SET title = ${title},
+            description = ${description},
+            image_url = ${imageUrl || null},
+            instructions = ${instructions},
+            prep_time_minutes = ${prepTimeMinutes}
+        WHERE id = ${Number(recipeId)} AND user_id = ${userId}
+        RETURNING id
+      ), ingredient_rows AS (
+        SELECT name, quantity
+        FROM jsonb_to_recordset(${JSON.stringify(ingredients)}::jsonb)
+          AS input(name text, quantity text)
+      ), known_ingredients AS (
+        INSERT INTO ingredient (name)
+        SELECT name FROM ingredient_rows
+        ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name
+        RETURNING id, name
+      ), removed_ingredients AS (
+        DELETE FROM ingredients
+        WHERE recipe_id IN (SELECT id FROM updated_recipe)
+      ), saved_ingredients AS (
+        INSERT INTO ingredients (recipe_id, ingredient_id, quantity)
+        SELECT updated_recipe.id, known_ingredients.id, ingredient_rows.quantity
+        FROM updated_recipe
+        JOIN ingredient_rows ON TRUE
+        JOIN known_ingredients ON known_ingredients.name = ingredient_rows.name
+        ON CONFLICT (recipe_id, ingredient_id)
+        DO UPDATE SET quantity = EXCLUDED.quantity
+      )
+      SELECT id FROM updated_recipe
     `) as { id: number }[];
 
     if (rows.length === 0) {

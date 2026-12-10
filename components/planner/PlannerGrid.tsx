@@ -138,7 +138,7 @@ export default function PlannerGrid({
       </p>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#2E6F40]">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#245A33]">
             Your week
           </p>
           <h1
@@ -152,7 +152,7 @@ export default function PlannerGrid({
             clear a meal at any time.
           </p>
         </div>
-        <p className="rounded-lg bg-[#E07A5F]/15 px-3 py-2 text-sm font-semibold text-[#1F2937]">
+        <p className="rounded-full border border-[#2E6F40]/20 bg-[#edf7ef] px-3 py-1.5 text-sm font-semibold text-[#245a33]">
           {days.length * 2} meal slots
         </p>
       </div>

@@ -10,12 +10,7 @@ if (!process.env.DATABASE_URL) {
 const sql = neon(process.env.DATABASE_URL);
 const root = path.resolve(import.meta.dirname, '..');
 
-const file = path.join(
-  root,
-  'db',
-  'migrations',
-  '002_weekly_meal_plan.sql'
-);
+const file = path.join(root, 'db', 'migrations', '002_weekly_meal_plan.sql');
 
 const contents = await readFile(file, 'utf8');
 

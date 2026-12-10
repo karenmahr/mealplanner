@@ -1,13 +1,12 @@
-import Link from 'next/link';
-
-import { LoginForm } from '@/app/components/login-form';
+import { LoginForm } from '@/components/auth/LoginForm';
+import { TextLink } from '@/components/ui/TextLink';
 
 export default function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#FAF9F6] px-4 py-12 font-sans">
       <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
         <div className="mb-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2E6F40]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#245A33]">
             MealPlanner
           </p>
           <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-[#1F2937]">
@@ -22,12 +21,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-sm text-slate-600">
           New to MealPlanner?{' '}
-          <Link
-            className="font-semibold text-[#2E6F40] underline underline-offset-4"
-            href="/signup"
-          >
-            Create an account
-          </Link>
+          <TextLink href="/signup">Create an account</TextLink>
         </p>
       </div>
     </main>

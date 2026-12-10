@@ -1,5 +1,5 @@
-
 import type { MealType, PlannerRecipe } from '@/types';
+import { Button } from '@/components/ui/Button';
 
 type MealSlotProps = {
   day: string;
@@ -34,20 +34,22 @@ export default function MealSlot({
   return (
     <section
       aria-label={`${day} ${mealLabels[mealType]}`}
-      className={`rounded-xl border p-4 ${isAssigned
+      className={`rounded-xl border p-4 ${
+        isAssigned
           ? 'border-[#2E6F40]/30 bg-[#edf7ef]'
           : 'border-dashed border-stone-300 bg-stone-50'
-        }`}
+      }`}
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-semibold text-[#1F2937]">
           {mealLabels[mealType]}
         </p>
         <span
-          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${isAssigned
-              ? 'bg-[#2E6F40] text-white'
+          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+            isAssigned
+              ? 'bg-[#245A33] text-white'
               : 'bg-stone-200 text-stone-700'
-            }`}
+          }`}
         >
           {isSaving ? 'Saving...' : isAssigned ? 'Planned' : 'Open'}
         </span>
@@ -80,7 +82,9 @@ export default function MealSlot({
         }}
         value={selectedRecipeId ?? ''}
       >
-        <option value="">Choose a recipe</option>
+        <option value="">
+          {isAssigned ? 'Change recipe' : 'Choose a recipe'}
+        </option>
         {recipes.map((recipe) => (
           <option key={recipe.id} value={recipe.id}>
             {recipe.title}
@@ -89,14 +93,15 @@ export default function MealSlot({
       </select>
 
       {selectedRecipe ? (
-        <button
-          className="mt-3 text-sm font-semibold text-[#2E6F40] underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+        <Button
+          className="mt-3"
           disabled={isSaving}
           onClick={onClear}
           type="button"
+          variant="secondary"
         >
           {isSaving ? 'Saving...' : 'Clear meal'}
-        </button>
+        </Button>
       ) : null}
     </section>
   );
