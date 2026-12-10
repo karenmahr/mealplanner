@@ -55,11 +55,6 @@ body {
     outline-offset: 2px;
   }
 
-  .button-base:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
-  }
-
   .button-primary {
     background: #245a33;
     color: white;
@@ -120,6 +115,13 @@ body {
   .button-inverse:hover {
     background: #edf7ef;
     color: #1f2937;
+  }
+
+  .button-base:disabled {
+    cursor: not-allowed;
+    background: #e2e8f0;
+    color: #1f2937;
+    opacity: 1;
   }
 
   .text-link {
