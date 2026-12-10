@@ -1,3 +1,4 @@
+
 import type { NextAuthConfig } from 'next-auth';
 
 export const authConfig = {
@@ -9,10 +10,9 @@ export const authConfig = {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
 
-      const isProtected = 
-      nextUrl.pathname.startsWith('/recipes/new') ||
-      /^\/recipes\/[^/]+\/edit(\/|$)/.test(nextUrl.pathname);
-;
+      const isProtected =
+        nextUrl.pathname.startsWith('/recipes/new') ||
+        /^\/recipes\/[^/]+\/edit(\/|$)/.test(nextUrl.pathname);
 
       if (isProtected) {
         if (isLoggedIn) return true;
@@ -25,6 +25,26 @@ export const authConfig = {
 
       return true;
     },
+
+    // Store the authenticated user's database ID in the JWT.
+    // This makes the ID available across authenticated requests.
+    jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+      }
+
+      return token;
+    },
+
+    // Expose the database ID through session.user so server-side
+    // operations can associate feedback with the authenticated user.
+    session({ session, token }) {
+      if (session.user && token.id) {
+        session.user.id = String(token.id);
+      }
+
+      return session;
+    },
   },
-  providers: [], 
+  providers: [],
 } satisfies NextAuthConfig;

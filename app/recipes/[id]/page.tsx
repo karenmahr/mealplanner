@@ -1,10 +1,14 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { auth } from '@/auth';
+import { getFeedbackByRecipeId } from '@/lib/feedback-db';
+
 import DeleteRecipeButton from '@/app/components/recipes/DeleteRecipeButton';
 import DetailsCard from '@/app/components/recipes/DetailsCard';
 import { isRecipeOwner } from '@/lib/current-user';
 import { getRecipeById } from '@/lib/recipes';
+import FeedbackSection from '@/components/feedback/FeedbackSection';
 
 type RecipeDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -16,9 +20,12 @@ export default async function RecipeDetailsPage({
   const { id } = await params;
   const recipe = await getRecipeById(id);
 
-  if (!recipe) {
-    notFound();
-  }
+  if (!recipe) notFound();
+
+  const [initialReviews, session] = await Promise.all([
+    getFeedbackByRecipeId(id),
+    auth(),
+  ]);
 
   const canEdit = await isRecipeOwner(recipe.userId);
 
@@ -44,6 +51,12 @@ export default async function RecipeDetailsPage({
         ) : null}
       </div>
       <DetailsCard recipe={recipe} />
+
+      <FeedbackSection
+        recipeId={id}
+        initialReviews={initialReviews}
+        isAuthenticated={Boolean(session?.user?.id)}
+      />
     </main>
   );
 }
