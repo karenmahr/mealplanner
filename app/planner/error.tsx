@@ -1,5 +1,7 @@
 'use client';
 
+import { Button } from '@/components/ui/Button';
+
 type PlannerErrorProps = {
   error: Error & { digest?: string };
   retry: () => void;
@@ -16,13 +18,9 @@ export default function PlannerError({ retry }: PlannerErrorProps) {
           Please try again. If the problem continues, return to your recipes and
           try later.
         </p>
-        <button
-          className="button-base button-primary mt-6"
-          onClick={retry}
-          type="button"
-        >
+        <Button className="mt-6" onClick={retry} type="button">
           Try again
-        </button>
+        </Button>
       </section>
     </main>
   );

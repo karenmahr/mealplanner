@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { submitFeedback } from '@/lib/feedback-actions';
+import { Button } from '@/components/ui/Button';
 import InteractiveStarRating from './InteractiveStarRating';
 
 type SavedFeedback = {
@@ -118,13 +119,12 @@ export default function FeedbackForm({
         </p>
       )}
 
-      <button
+      <Button
         type="submit"
         disabled={isSubmitting || rating === 0 || !comment.trim()}
-        className="button-base button-primary"
       >
         {isSubmitting ? 'Saving review...' : 'Submit review'}
-      </button>
+      </Button>
     </form>
   );
 }

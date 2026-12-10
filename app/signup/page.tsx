@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import { auth } from '@/auth';
 import { SignupForm } from '@/components/auth/SignupForm';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 
 export default async function SignupPage() {
   const session = await auth();
@@ -30,12 +30,9 @@ export default async function SignupPage() {
 
         <p className="mt-6 text-sm text-slate-600">
           Already have an account?{' '}
-          <Link
-            className="font-semibold text-[#2E6F40] underline underline-offset-4"
-            href="/login"
-          >
+          <ButtonLink href="/login" variant="text">
             Sign in
-          </Link>
+          </ButtonLink>
         </p>
       </div>
     </main>

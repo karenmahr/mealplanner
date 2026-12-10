@@ -4,6 +4,8 @@ import { SessionProvider } from 'next-auth/react';
 import { Suspense } from 'react';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { SignOutButton } from '@/components/auth/SignOutButton';
+import PrimaryNav from '@/components/navigation/PrimaryNav';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import Link from 'next/link';
 import { auth } from '@/auth';
 
@@ -39,14 +41,7 @@ export default async function RootLayout({
                   <Link href="/" className="font-display text-lg font-bold">
                     Meal Planner
                   </Link>
-                  <nav aria-label="Main" className="flex items-center gap-1">
-                    <Link href="/recipes" className="nav-link">
-                      Recipes
-                    </Link>
-                    <Link href="/planner" className="nav-link">
-                      Planner
-                    </Link>
-                  </nav>
+                  <PrimaryNav />
                 </div>
                 <div className="flex items-center justify-end gap-2 border-t border-stone-200 pt-3 sm:border-0 sm:pt-0">
                   {session?.user ? (
@@ -58,15 +53,10 @@ export default async function RootLayout({
                     </>
                   ) : (
                     <>
-                      <Link href="/login" className="nav-link">
+                      <ButtonLink href="/login" variant="secondary">
                         Sign In
-                      </Link>
-                      <Link
-                        href="/signup"
-                        className="button-base button-primary"
-                      >
-                        Sign Up
-                      </Link>
+                      </ButtonLink>
+                      <ButtonLink href="/signup">Sign Up</ButtonLink>
                     </>
                   )}
                 </div>

@@ -4,6 +4,7 @@ import { useActionState, useState } from 'react';
 
 import type { RecipeFormState } from '@/lib/recipe-actions';
 import type { RecipeIngredient, RecipeInput } from '@/types';
+import { Button } from '@/components/ui/Button';
 
 type RecipeFormProps = {
   action: (
@@ -114,13 +115,9 @@ export default function RecipeForm({
         </p>
       ) : null}
 
-      <button
-        className="button-base button-primary"
-        disabled={isPending}
-        type="submit"
-      >
+      <Button disabled={isPending} type="submit">
         {isPending ? 'Saving...' : submitLabel}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -208,25 +205,27 @@ function IngredientFields({ defaultValue, error }: IngredientFieldsProps) {
               value={ingredient.quantity}
             />
             {ingredients.length > 1 ? (
-              <button
+              <Button
                 aria-label={`Remove ingredient ${index + 1}`}
-                className="text-link px-3 py-2 text-red-700 hover:text-red-800"
+                className="px-3 py-2 text-red-700 hover:text-red-800"
                 onClick={() => removeIngredient(index)}
                 type="button"
+                variant="text"
               >
                 Remove
-              </button>
+              </Button>
             ) : null}
           </div>
         ))}
       </div>
-      <button
-        className="button-base button-secondary mt-3"
+      <Button
+        className="mt-3"
         onClick={addIngredient}
         type="button"
+        variant="secondary"
       >
         Add ingredient
-      </button>
+      </Button>
       {error ? (
         <p className="mt-2 text-sm text-red-700" role="alert">
           {error}

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 
 export default function Home() {
   return (
@@ -14,9 +14,9 @@ export default function Home() {
           Build a personal collection of recipes and prepare your week one meal
           at a time.
         </p>
-        <Link className="button-base button-primary mt-8" href="/recipes">
+        <ButtonLink className="mt-8" href="/recipes">
           Explore recipes
-        </Link>
+        </ButtonLink>
       </section>
     </main>
   );

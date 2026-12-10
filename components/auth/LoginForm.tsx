@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 import { authenticate } from '@/lib/actions';
+import { Button } from '@/components/ui/Button';
 import { useSession } from 'next-auth/react';
 
 export function LoginForm() {
@@ -64,14 +65,14 @@ export function LoginForm() {
         </div>
       )}
 
-      <button
+      <Button
         aria-disabled={isPending}
+        className="w-full cursor-pointer"
         disabled={isPending}
         type="submit"
-        className="button-base button-primary w-full cursor-pointer"
       >
         {isPending ? 'Signing in...' : 'Sign In'}
-      </button>
+      </Button>
     </form>
   );
 }

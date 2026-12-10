@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 
 export default function RecipeNotFound() {
   return (
@@ -10,9 +10,9 @@ export default function RecipeNotFound() {
         <p className="mt-3 text-slate-600">
           This recipe may have been deleted or the link is incorrect.
         </p>
-        <Link className="button-base button-primary mt-6" href="/recipes">
+        <ButtonLink className="mt-6" href="/recipes">
           Browse recipes
-        </Link>
+        </ButtonLink>
       </section>
     </main>
   );

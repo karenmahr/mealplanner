@@ -1,5 +1,7 @@
 'use client';
 
+import { Button } from '@/components/ui/Button';
+
 type RecipesErrorProps = {
   retry: () => void;
 };
@@ -15,13 +17,9 @@ export default function RecipesError({ retry }: RecipesErrorProps) {
           Please try again. If the problem continues, come back in a few
           minutes.
         </p>
-        <button
-          className="button-base button-primary mt-6"
-          onClick={retry}
-          type="button"
-        >
+        <Button className="mt-6" onClick={retry} type="button">
           Try again
-        </button>
+        </Button>
       </section>
     </main>
   );

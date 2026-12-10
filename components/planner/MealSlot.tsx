@@ -1,4 +1,5 @@
 import type { MealType, PlannerRecipe } from '@/types';
+import { Button } from '@/components/ui/Button';
 
 type MealSlotProps = {
   day: string;
@@ -92,14 +93,15 @@ export default function MealSlot({
       </select>
 
       {selectedRecipe ? (
-        <button
-          className="mt-3 text-sm font-semibold text-[#2E6F40] underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+        <Button
+          className="mt-3"
           disabled={isSaving}
           onClick={onClear}
           type="button"
+          variant="text"
         >
           {isSaving ? 'Saving...' : 'Clear meal'}
-        </button>
+        </Button>
       ) : null}
     </section>
   );

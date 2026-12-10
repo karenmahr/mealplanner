@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 
 import { registerUser, type SignupState } from '@/lib/signup-action';
+import { Button } from '@/components/ui/Button';
 
 const inputClass =
   'mt-1.5 w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] placeholder-slate-400 shadow-sm outline-none transition focus:border-[#2E6F40] focus:outline-none focus:ring-2 focus:ring-[#2E6F40]/20';
@@ -91,13 +92,13 @@ export function SignupForm() {
         </div>
       ) : null}
 
-      <button
-        className="button-base button-primary w-full cursor-pointer"
+      <Button
+        className="w-full cursor-pointer"
         disabled={isPending}
         type="submit"
       >
         {isPending ? 'Creating account...' : 'Create account'}
-      </button>
+      </Button>
     </form>
   );
 }

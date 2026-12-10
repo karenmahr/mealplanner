@@ -1,7 +1,6 @@
-import Link from 'next/link';
-
 import RecipeList from '@/components/recipes/RecipeList';
 import IngredientSearch from '@/components/recipes/IngredientSearch';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { getRecipes } from '@/lib/recipes';
 
 // Read recipes on every request so new ones show up without a redeploy.
@@ -24,9 +23,9 @@ export default async function RecipesPage() {
             Create and keep the meals you want to make again.
           </p>
         </div>
-        <Link className="button-base button-primary w-fit" href="/recipes/new">
+        <ButtonLink className="w-fit" href="/recipes/new">
           Create recipe
-        </Link>
+        </ButtonLink>
       </div>
       <IngredientSearch />
       <RecipeList recipes={recipes} />
