@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-import IngredientSearch from '@/app/components/recipes/IngredientSearch';
-import PreviewCard from '@/app/components/recipes/PreviewCard';
+import RecipeList from '@/components/recipes/RecipeList';
+import IngredientSearch from '@/components/recipes/IngredientSearch';
 import { getRecipes } from '@/lib/recipes';
 
 // Read recipes on every request so new ones show up without a redeploy.
@@ -32,17 +32,7 @@ export default async function RecipesPage() {
         </Link>
       </div>
       <IngredientSearch />
-      {recipes.length === 0 ? (
-        <p className="text-slate-600">
-          No recipes yet. Create one to get started.
-        </p>
-      ) : (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {recipes.map((recipe) => (
-            <PreviewCard key={recipe.id} recipe={recipe} />
-          ))}
-        </div>
-      )}
+      <RecipeList recipes={recipes} />
     </main>
   );
 }

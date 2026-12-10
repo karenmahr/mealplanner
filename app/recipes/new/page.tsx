@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 
 import { auth } from '@/auth';
-import RecipeForm from '@/app/components/recipes/RecipeForm';
+import RecipeForm from '@/components/recipes/RecipeForm';
 import { createRecipe } from '@/lib/recipe-actions';
 
 export default async function NewRecipePage() {

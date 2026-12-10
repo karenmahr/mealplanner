@@ -1,11 +1,9 @@
 import 'server-only';
 
 import { sql } from './mealplanner-db';
+import type { RecipeIngredient } from '@/types';
 
-export type RecipeIngredient = {
-  name: string;
-  quantity: string;
-};
+export type { RecipeIngredient } from '@/types';
 
 export type CatalogRecipe = {
   id: string;

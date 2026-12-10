@@ -20,6 +20,7 @@ export const demoRecipes: Recipe[] = [
     prepTimeMinutes: 25,
     createdAt: '2026-11-20T00:00:00.000Z',
     userId: null,
+    ingredients: [],
   },
 ];
 
@@ -34,6 +35,7 @@ function toRecipe(recipe: CatalogRecipe): Recipe {
     prepTimeMinutes: recipe.prepTimeMinutes ?? 0,
     createdAt: recipe.createdAt,
     userId: recipe.userId,
+    ingredients: recipe.ingredients,
   };
 }
 

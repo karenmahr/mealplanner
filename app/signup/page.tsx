@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import { auth } from '@/auth';
-import { SignupForm } from '@/app/components/signup-form';
+import { SignupForm } from '@/components/auth/SignupForm';
 
 export default async function SignupPage() {
   const session = await auth();

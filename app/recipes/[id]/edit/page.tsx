@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 
 import { auth } from '@/auth';
-import RecipeForm from '@/app/components/recipes/RecipeForm';
+import RecipeForm from '@/components/recipes/RecipeForm';
 import { isRecipeOwner } from '@/lib/current-user';
 import { updateRecipe } from '@/lib/recipe-actions';
 import { getRecipeById } from '@/lib/recipes';
@@ -51,6 +51,7 @@ export default async function EditRecipePage({ params }: EditRecipePageProps) {
           imageUrl: recipe.imageUrl,
           instructions: recipe.instructions,
           prepTimeMinutes: recipe.prepTimeMinutes,
+          ingredients: recipe.ingredients,
         }}
         mode="edit"
       />

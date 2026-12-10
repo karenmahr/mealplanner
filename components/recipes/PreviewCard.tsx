@@ -29,6 +29,11 @@ export default function PreviewCard({ recipe }: PreviewCardProps) {
           {recipe.title}
         </h2>
         <p className="text-sm leading-6 text-slate-600">{recipe.description}</p>
+        {recipe.ingredients.length > 0 ? (
+          <p className="text-sm text-slate-500">
+            {recipe.ingredients.map((ingredient) => ingredient.name).join(', ')}
+          </p>
+        ) : null}
         <Link
           className="inline-flex font-semibold text-[#2E6F40] underline underline-offset-4"
           href={`/recipes/${recipe.id}`}

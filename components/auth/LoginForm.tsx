@@ -5,17 +5,18 @@ import { authenticate } from '@/lib/actions';
 import { useSession } from 'next-auth/react';
 
 export function LoginForm() {
-    const { data: session } = useSession();
-    const [errorMessage, formAction, isPending] = useActionState(
-        authenticate,
-        undefined,
-    );
+  const { data: session } = useSession();
+  const [errorMessage, formAction, isPending] = useActionState(
+    authenticate,
+    undefined
+  );
 
-    return (
+  return (
     <form action={formAction} className="space-y-5 font-sans">
       {session?.user?.name && (
         <p className="rounded-lg border border-stone-200 bg-[#FAF9F6] px-3 py-2 text-sm text-[#1F2937]">
-          Signed in as <span className="font-semibold">{session.user.name}</span>
+          Signed in as{' '}
+          <span className="font-semibold">{session.user.name}</span>
         </p>
       )}
 

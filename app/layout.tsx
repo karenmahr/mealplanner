@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import './globals.css';
 import { SessionProvider } from 'next-auth/react';
-import { Suspense } from "react";
+import { Suspense } from 'react';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
-import { SignOutButton } from '@/app/components/sign-out-button';
+import { SignOutButton } from '@/components/auth/SignOutButton';
 import Link from 'next/link';
 import { auth } from '@/auth';
 
@@ -22,7 +22,11 @@ export const metadata: Metadata = {
   description: 'A personal recipe collection and meal planner.',
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const session = await auth();
   return (
     <html lang="en">
@@ -34,11 +38,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/" className="font-bold text-lg">
                   Meal Planner
                 </Link>
-                <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium">
-                  <Link href="/recipes" className="text-[#1F2937] hover:text-[#2E6F40] hover:underline">
+                <nav
+                  aria-label="Main"
+                  className="flex items-center gap-4 text-sm font-medium"
+                >
+                  <Link
+                    href="/recipes"
+                    className="text-[#1F2937] hover:text-[#2E6F40] hover:underline"
+                  >
                     Recipes
                   </Link>
-                  <Link href="/planner" className="text-[#1F2937] hover:text-[#2E6F40] hover:underline">
+                  <Link
+                    href="/planner"
+                    className="text-[#1F2937] hover:text-[#2E6F40] hover:underline"
+                  >
                     Planner
                   </Link>
                 </nav>

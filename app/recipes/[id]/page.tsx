@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation';
 import { auth } from '@/auth';
 import { getFeedbackByRecipeId } from '@/lib/feedback-db';
 
-import DeleteRecipeButton from '@/app/components/recipes/DeleteRecipeButton';
-import DetailsCard from '@/app/components/recipes/DetailsCard';
+import DeleteRecipeButton from '@/components/recipes/DeleteRecipeButton';
+import DetailsCard from '@/components/recipes/DetailsCard';
 import { isRecipeOwner } from '@/lib/current-user';
 import { getRecipeById } from '@/lib/recipes';
 import FeedbackSection from '@/components/feedback/FeedbackSection';
