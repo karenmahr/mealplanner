@@ -2,13 +2,13 @@
 
 import { neon } from '@neondatabase/serverless';
 import { signIn } from '@/auth';
-import { AuthError, User } from 'next-auth';
+import { AuthError } from 'next-auth';
 
 const sql = neon(process.env.DATABASE_URL!);
 
 export async function authenticate(
   prevState: string | undefined,
-  formData: FormData,
+  formData: FormData
 ) {
   try {
     await signIn('credentials', formData);

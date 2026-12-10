@@ -30,7 +30,7 @@ export default async function RootLayout({
   const session = await auth();
   return (
     <html lang="en">
-      <body>
+      <body className={`${inter.variable} ${plusJakartaSans.variable}`}>
         <SessionProvider>
           <Suspense fallback={<header className="h-16 border-b bg-white" />}>
             <header className="min-h-16 border-b bg-white px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
