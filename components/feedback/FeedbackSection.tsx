@@ -81,7 +81,7 @@ export default function FeedbackSection({
         </p>
       )}
 
-      <div className="space-y-4">
+      <div className="mt-4 space-y-4">
         {sortedReviews.length > 0 ? (
           sortedReviews.map((review) => (
             <FeedbackItem
