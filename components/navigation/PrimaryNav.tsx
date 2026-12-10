@@ -8,11 +8,19 @@ const links = [
   { href: '/planner', label: 'Planner' },
 ] as const;
 
-export default function PrimaryNav() {
+type PrimaryNavProps = {
+  className?: string;
+  onNavigate?: () => void;
+};
+
+export default function PrimaryNav({
+  className = '',
+  onNavigate,
+}: PrimaryNavProps) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main" className="flex items-center gap-4">
+    <nav aria-label="Main" className={`flex items-center gap-4 ${className}`}>
       {links.map((link) => {
         const isActive =
           pathname === link.href || pathname.startsWith(`${link.href}/`);
@@ -23,6 +31,7 @@ export default function PrimaryNav() {
             className={`nav-link${isActive ? ' nav-link-active' : ''}`}
             href={link.href}
             key={link.href}
+            onClick={onNavigate}
           >
             {link.label}
           </Link>

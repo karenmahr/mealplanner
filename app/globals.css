@@ -102,6 +102,16 @@ body {
     color: #991b1b;
   }
 
+  .button-quiet {
+    background: transparent;
+    color: #245a33;
+  }
+
+  .button-quiet:hover {
+    background: #edf7ef;
+    color: #1b4527;
+  }
+
   .text-link {
     color: #2e6f40;
     font-weight: 600;
@@ -149,5 +159,63 @@ body {
   .nav-link-active {
     box-shadow: inset 0 -2px 0 #2e6f40;
     color: #245a33;
+  }
+
+  .menu-toggle {
+    min-height: 2.5rem;
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .header-profile {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .header-avatar {
+    display: inline-flex;
+    height: 2rem;
+    width: 2rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #edf7ef;
+    color: #245a33;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .header-profile-label,
+  .header-profile-name {
+    display: block;
+    line-height: 1.15;
+  }
+
+  .header-profile-label {
+    color: #64748b;
+    font-size: 0.6875rem;
+  }
+
+  .header-profile-name {
+    max-width: 9rem;
+    overflow: hidden;
+    color: #1f2937;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-nav .nav-link {
+    padding: 0.75rem;
+  }
+
+  .mobile-nav .nav-link-active {
+    border-radius: 0.5rem;
+    background: #edf7ef;
+    box-shadow: none;
   }
 }

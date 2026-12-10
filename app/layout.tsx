@@ -4,9 +4,8 @@ import { SessionProvider } from 'next-auth/react';
 import { Suspense } from 'react';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { SignOutButton } from '@/components/auth/SignOutButton';
-import PrimaryNav from '@/components/navigation/PrimaryNav';
+import SiteHeader from '@/components/navigation/SiteHeader';
 import { ButtonLink } from '@/components/ui/ButtonLink';
-import Link from 'next/link';
 import { auth } from '@/auth';
 
 const inter = Inter({
@@ -35,33 +34,21 @@ export default async function RootLayout({
       <body className={`${inter.variable} ${plusJakartaSans.variable}`}>
         <SessionProvider>
           <Suspense fallback={<header className="h-16 border-b bg-white" />}>
-            <header className="border-b bg-white">
-              <div className="page-shell flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center justify-between gap-3 sm:justify-start sm:gap-6">
-                  <Link href="/" className="font-display text-lg font-bold">
-                    Meal Planner
-                  </Link>
-                  <PrimaryNav />
-                </div>
-                <div className="flex items-center justify-end gap-2 border-t border-stone-200 pt-3 sm:border-0 sm:pt-0">
-                  {session?.user ? (
-                    <>
-                      <span className="text-sm text-slate-600">
-                        {session.user.name}
-                      </span>
-                      <SignOutButton />
-                    </>
-                  ) : (
-                    <>
-                      <ButtonLink href="/login" variant="secondary">
-                        Sign In
-                      </ButtonLink>
-                      <ButtonLink href="/signup">Sign Up</ButtonLink>
-                    </>
-                  )}
-                </div>
-              </div>
-            </header>
+            <SiteHeader
+              authControls={
+                session?.user ? (
+                  <SignOutButton />
+                ) : (
+                  <>
+                    <ButtonLink href="/login" variant="quiet">
+                      Sign In
+                    </ButtonLink>
+                    <ButtonLink href="/signup">Sign Up</ButtonLink>
+                  </>
+                )
+              }
+              userName={session?.user?.name}
+            />
           </Suspense>
           {children}
         </SessionProvider>

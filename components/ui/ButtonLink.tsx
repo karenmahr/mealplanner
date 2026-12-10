@@ -14,6 +14,7 @@ const variantClassNames: Record<ButtonVariant, string> = {
   secondary: 'button-secondary',
   danger: 'button-danger',
   'danger-outline': 'button-danger-outline',
+  quiet: 'button-quiet',
 };
 
 export function ButtonLink({

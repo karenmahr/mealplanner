@@ -9,7 +9,7 @@ export function SignOutButton() {
         await signOut({ redirectTo: '/' });
       }}
     >
-      <Button type="submit" variant="secondary">
+      <Button type="submit" variant="quiet">
         Sign Out
       </Button>
     </form>
