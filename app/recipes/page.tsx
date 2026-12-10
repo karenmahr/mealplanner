@@ -24,10 +24,7 @@ export default async function RecipesPage() {
             Create and keep the meals you want to make again.
           </p>
         </div>
-        <Link
-          className="inline-flex w-fit rounded-lg bg-[#2E6F40] px-5 py-3 font-semibold text-white transition hover:bg-[#245a33] focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2"
-          href="/recipes/new"
-        >
+        <Link className="button-base button-primary w-fit" href="/recipes/new">
           Create recipe
         </Link>
       </div>

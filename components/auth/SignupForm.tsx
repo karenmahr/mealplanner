@@ -92,7 +92,7 @@ export function SignupForm() {
       ) : null}
 
       <button
-        className="w-full cursor-pointer rounded-lg bg-[#2E6F40] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#245a33] focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        className="button-base button-primary w-full cursor-pointer"
         disabled={isPending}
         type="submit"
       >

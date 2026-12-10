@@ -15,30 +15,38 @@ export default function WeekNavigation({ weekStartDate }: WeekNavigationProps) {
   const nextWeek = addWeeks(weekStartDate, 1);
   const currentWeek = getCurrentWeekStartDate();
   const isCurrentWeek = weekStartDate === currentWeek;
-  const linkClassName =
-    'rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-semibold text-[#1F2937] transition hover:border-[#2E6F40] hover:text-[#2E6F40] focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2';
+  const linkClassName = 'button-base button-secondary';
 
   return (
     <nav
       aria-label="Week navigation"
-      className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3"
+      className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-stone-200 bg-stone-50 p-3 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
     >
-      <Link className={linkClassName} href={`/planner?week=${previousWeek}`}>
+      <Link
+        className={`${linkClassName} order-1 sm:order-none`}
+        href={`/planner?week=${previousWeek}`}
+      >
         Previous week
       </Link>
-      <p className="min-w-40 flex-1 text-center text-sm font-semibold text-[#1F2937]">
+      <p className="order-3 col-span-2 py-2 text-center text-sm font-semibold text-[#1F2937] sm:order-none sm:min-w-40 sm:flex-1">
         Week of {formatWeekRange(weekStartDate)}
       </p>
       {isCurrentWeek ? (
-        <span className="rounded-lg bg-[#2E6F40]/15 px-3 py-2 text-sm font-semibold text-[#1F2937]">
+        <span className="button-base order-4 col-span-2 bg-[#edf7ef] text-[#245a33] sm:order-none sm:col-auto">
           Current week
         </span>
       ) : (
-        <Link className={linkClassName} href="/planner">
+        <Link
+          className={`${linkClassName} order-4 col-span-2 sm:order-none sm:col-auto`}
+          href="/planner"
+        >
           Current week
         </Link>
       )}
-      <Link className={linkClassName} href={`/planner?week=${nextWeek}`}>
+      <Link
+        className={`${linkClassName} order-2 sm:order-none`}
+        href={`/planner?week=${nextWeek}`}
+      >
         Next week
       </Link>
     </nav>

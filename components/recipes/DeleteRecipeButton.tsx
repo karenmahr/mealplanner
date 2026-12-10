@@ -21,7 +21,7 @@ export default function DeleteRecipeButton({
   if (!isConfirming) {
     return (
       <button
-        className="font-semibold text-red-700 underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-red-700"
+        className="text-link text-red-700 hover:text-red-800"
         onClick={() => setIsConfirming(true)}
         type="button"
       >
@@ -34,14 +34,14 @@ export default function DeleteRecipeButton({
     <form action={formAction} className="flex flex-wrap items-center gap-3">
       <span className="text-sm text-slate-700">Delete this recipe?</span>
       <button
-        className="rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2 disabled:opacity-60"
+        className="button-base button-danger"
         disabled={isPending}
         type="submit"
       >
         {isPending ? 'Deleting...' : 'Yes, delete'}
       </button>
       <button
-        className="text-sm font-semibold text-slate-700 underline underline-offset-4"
+        className="text-link text-slate-700 hover:text-slate-900"
         disabled={isPending}
         onClick={() => setIsConfirming(false)}
         type="button"

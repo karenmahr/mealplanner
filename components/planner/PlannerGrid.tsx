@@ -152,7 +152,7 @@ export default function PlannerGrid({
             clear a meal at any time.
           </p>
         </div>
-        <p className="rounded-lg bg-[#E07A5F]/15 px-3 py-2 text-sm font-semibold text-[#1F2937]">
+        <p className="rounded-full border border-[#2E6F40]/20 bg-[#edf7ef] px-3 py-1.5 text-sm font-semibold text-[#245a33]">
           {days.length * 2} meal slots
         </p>
       </div>

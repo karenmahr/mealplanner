@@ -17,7 +17,7 @@ export default function PlannerError({ retry }: PlannerErrorProps) {
           try later.
         </p>
         <button
-          className="mt-6 rounded-lg bg-[#2E6F40] px-5 py-3 font-semibold text-white transition hover:bg-[#245a33] focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2"
+          className="button-base button-primary mt-6"
           onClick={retry}
           type="button"
         >

@@ -1,4 +1,3 @@
-
 import type { MealType, PlannerRecipe } from '@/types';
 
 type MealSlotProps = {
@@ -34,20 +33,22 @@ export default function MealSlot({
   return (
     <section
       aria-label={`${day} ${mealLabels[mealType]}`}
-      className={`rounded-xl border p-4 ${isAssigned
+      className={`rounded-xl border p-4 ${
+        isAssigned
           ? 'border-[#2E6F40]/30 bg-[#edf7ef]'
           : 'border-dashed border-stone-300 bg-stone-50'
-        }`}
+      }`}
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-semibold text-[#1F2937]">
           {mealLabels[mealType]}
         </p>
         <span
-          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${isAssigned
+          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+            isAssigned
               ? 'bg-[#2E6F40] text-white'
               : 'bg-stone-200 text-stone-700'
-            }`}
+          }`}
         >
           {isSaving ? 'Saving...' : isAssigned ? 'Planned' : 'Open'}
         </span>
@@ -80,7 +81,9 @@ export default function MealSlot({
         }}
         value={selectedRecipeId ?? ''}
       >
-        <option value="">Choose a recipe</option>
+        <option value="">
+          {isAssigned ? 'Change recipe' : 'Choose a recipe'}
+        </option>
         {recipes.map((recipe) => (
           <option key={recipe.id} value={recipe.id}>
             {recipe.title}

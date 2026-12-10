@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -122,7 +121,7 @@ export default function FeedbackForm({
       <button
         type="submit"
         disabled={isSubmitting || rating === 0 || !comment.trim()}
-        className="rounded-lg bg-[#2E6F40] px-5 py-3 font-semibold text-white transition hover:bg-[#245a33] disabled:cursor-not-allowed disabled:opacity-50"
+        className="button-base button-primary"
       >
         {isSubmitting ? 'Saving review...' : 'Submit review'}
       </button>

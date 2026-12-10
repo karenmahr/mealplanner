@@ -84,10 +84,6 @@ export default function RecipeForm({
         defaultValue={values.description}
         error={errors.description}
       />
-      <IngredientFields
-        defaultValue={values.ingredients}
-        error={errors.ingredients}
-      />
       <Field
         label="Image URL"
         name="imageUrl"
@@ -95,6 +91,10 @@ export default function RecipeForm({
         defaultValue={values.imageUrl}
         error={errors.imageUrl}
         helpText="Optional. Paste an image link from images.unsplash.com."
+      />
+      <IngredientFields
+        defaultValue={values.ingredients}
+        error={errors.ingredients}
       />
       <Field
         label="Instructions"
@@ -115,7 +115,7 @@ export default function RecipeForm({
       ) : null}
 
       <button
-        className="rounded-lg bg-[#2E6F40] px-5 py-3 font-semibold text-white transition hover:bg-[#245a33] focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+        className="button-base button-primary"
         disabled={isPending}
         type="submit"
       >
@@ -175,7 +175,10 @@ function IngredientFields({ defaultValue, error }: IngredientFieldsProps) {
       />
       <div className="mt-3 space-y-3">
         {ingredients.map((ingredient, index) => (
-          <div className="grid gap-3 sm:grid-cols-[1fr_12rem_auto]" key={index}>
+          <div
+            className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.65fr)_auto]"
+            key={index}
+          >
             <label className="sr-only" htmlFor={`ingredient-name-${index}`}>
               Ingredient name {index + 1}
             </label>
@@ -199,25 +202,26 @@ function IngredientFields({ defaultValue, error }: IngredientFieldsProps) {
               onChange={(event) =>
                 updateIngredient(index, 'quantity', event.target.value)
               }
-              placeholder="Quantity (for example, 1 cup)"
+              placeholder="Amount (e.g. 1 cup)"
               required
               type="text"
               value={ingredient.quantity}
             />
-            <button
-              aria-label={`Remove ingredient ${index + 1}`}
-              className="rounded-lg px-3 py-2 font-semibold text-red-700 underline underline-offset-4 focus:outline-none focus:ring-2 focus:ring-red-700 disabled:cursor-not-allowed disabled:opacity-50"
-              disabled={ingredients.length === 1}
-              onClick={() => removeIngredient(index)}
-              type="button"
-            >
-              Remove
-            </button>
+            {ingredients.length > 1 ? (
+              <button
+                aria-label={`Remove ingredient ${index + 1}`}
+                className="text-link px-3 py-2 text-red-700 hover:text-red-800"
+                onClick={() => removeIngredient(index)}
+                type="button"
+              >
+                Remove
+              </button>
+            ) : null}
           </div>
         ))}
       </div>
       <button
-        className="mt-3 rounded-lg border border-[#2E6F40] px-4 py-2 text-sm font-semibold text-[#2E6F40] transition hover:bg-[#edf7ef] focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2"
+        className="button-base button-secondary mt-3"
         onClick={addIngredient}
         type="button"
       >

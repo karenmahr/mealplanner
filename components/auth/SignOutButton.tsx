@@ -8,7 +8,9 @@ export function SignOutButton() {
         await signOut({ redirectTo: '/' });
       }}
     >
-      <button type="submit">Sign Out</button>
+      <button className="nav-link" type="submit">
+        Sign Out
+      </button>
     </form>
   );
 }
