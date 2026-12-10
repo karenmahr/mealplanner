@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { LoginForm } from '@/app/components/login-form';
 
 export default function LoginPage() {
@@ -17,6 +19,16 @@ export default function LoginPage() {
         </div>
 
         <LoginForm />
+
+        <p className="mt-6 text-sm text-slate-600">
+          New to MealPlanner?{' '}
+          <Link
+            className="font-semibold text-[#2E6F40] underline underline-offset-4"
+            href="/signup"
+          >
+            Create an account
+          </Link>
+        </p>
       </div>
     </main>
   );

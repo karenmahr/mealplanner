@@ -1,10 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useActionState } from 'react';
 
+import type { RecipeFormState } from '@/lib/recipe-actions';
 import type { RecipeInput } from '@/types';
 
 type RecipeFormProps = {
+  action: (
+    prevState: RecipeFormState,
+    formData: FormData
+  ) => Promise<RecipeFormState>;
   initialValues?: RecipeInput;
   mode: 'create' | 'edit';
 };
@@ -17,20 +22,30 @@ const emptyRecipe: RecipeInput = {
   prepTimeMinutes: 30,
 };
 
-export default function RecipeForm({ initialValues, mode }: RecipeFormProps) {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const values = initialValues ?? emptyRecipe;
+export default function RecipeForm({
+  action,
+  initialValues,
+  mode,
+}: RecipeFormProps) {
+  const [state, formAction, isPending] = useActionState(action, {});
+  const initial = initialValues ?? emptyRecipe;
+  // After a failed save, show what the user typed instead of the starting values.
+  const values = state.values ?? {
+    title: initial.title,
+    description: initial.description,
+    imageUrl: initial.imageUrl,
+    instructions: initial.instructions,
+    prepTimeMinutes: String(initial.prepTimeMinutes),
+  };
+  const errors = state.fieldErrors ?? {};
   const submitLabel = mode === 'create' ? 'Create recipe' : 'Save changes';
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setIsSubmitted(true);
-  }
 
   return (
     <form
+      action={formAction}
       className="space-y-6 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
-      onSubmit={handleSubmit}
+      // Remount the fields when an error comes back so they show the returned values.
+      key={JSON.stringify(state.values ?? null)}
     >
       <div>
         <h1 className="font-display text-3xl font-bold text-[#1F2937]">
@@ -47,6 +62,7 @@ export default function RecipeForm({ initialValues, mode }: RecipeFormProps) {
           name="title"
           required
           defaultValue={values.title}
+          error={errors.title}
         />
         <Field
           label="Preparation time (minutes)"
@@ -55,6 +71,7 @@ export default function RecipeForm({ initialValues, mode }: RecipeFormProps) {
           required
           type="number"
           defaultValue={values.prepTimeMinutes}
+          error={errors.prepTimeMinutes}
         />
       </div>
 
@@ -63,37 +80,40 @@ export default function RecipeForm({ initialValues, mode }: RecipeFormProps) {
         name="description"
         required
         defaultValue={values.description}
+        error={errors.description}
       />
       <Field
         label="Image URL"
         name="imageUrl"
         type="url"
         defaultValue={values.imageUrl}
-        helpText="Optional for now. Images will be managed more fully in a later iteration."
+        error={errors.imageUrl}
+        helpText="Optional. Paste an image link from images.unsplash.com."
       />
       <Field
         label="Instructions"
         name="instructions"
         required
         defaultValue={values.instructions}
+        error={errors.instructions}
         multiline
       />
 
-      {isSubmitted ? (
+      {state.message ? (
         <p
-          aria-live="polite"
-          className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900"
+          className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+          role="alert"
         >
-          The form is ready. Saving will be connected to Neon PostgreSQL in the
-          database integration task.
+          {state.message}
         </p>
       ) : null}
 
       <button
-        className="rounded-lg bg-[#2E6F40] px-5 py-3 font-semibold text-white transition hover:bg-[#245a33] focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2"
+        className="rounded-lg bg-[#2E6F40] px-5 py-3 font-semibold text-white transition hover:bg-[#245a33] focus:outline-none focus:ring-2 focus:ring-[#2E6F40] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+        disabled={isPending}
         type="submit"
       >
-        {submitLabel}
+        {isPending ? 'Saving...' : submitLabel}
       </button>
     </form>
   );
@@ -101,6 +121,7 @@ export default function RecipeForm({ initialValues, mode }: RecipeFormProps) {
 
 type FieldProps = {
   defaultValue?: number | string;
+  error?: string;
   helpText?: string;
   label: string;
   min?: string;
@@ -112,6 +133,7 @@ type FieldProps = {
 
 function Field({
   defaultValue,
+  error,
   helpText,
   label,
   min,
@@ -121,6 +143,8 @@ function Field({
   type = 'text',
 }: FieldProps) {
   const fieldId = `recipe-${name}`;
+  const errorId = `${fieldId}-error`;
+  const describedBy = error ? errorId : undefined;
   const className =
     'mt-2 w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#2E6F40] focus:ring-2 focus:ring-[#2E6F40]/20';
 
@@ -134,6 +158,8 @@ function Field({
         <textarea
           className={`${className} min-h-40 resize-y`}
           defaultValue={String(defaultValue ?? '')}
+          aria-describedby={describedBy}
+          aria-invalid={error ? true : undefined}
           id={fieldId}
           name={name}
           required={required}
@@ -142,6 +168,8 @@ function Field({
         <input
           className={className}
           defaultValue={defaultValue}
+          aria-describedby={describedBy}
+          aria-invalid={error ? true : undefined}
           id={fieldId}
           min={min}
           name={name}
@@ -149,6 +177,11 @@ function Field({
           type={type}
         />
       )}
+      {error ? (
+        <p className="mt-2 text-sm text-red-700" id={errorId}>
+          {error}
+        </p>
+      ) : null}
       {helpText ? (
         <p className="mt-2 text-sm text-slate-500">{helpText}</p>
       ) : null}
