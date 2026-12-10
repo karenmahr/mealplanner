@@ -13,7 +13,7 @@ const variantClassNames: Record<ButtonVariant, string> = {
   primary: 'button-primary',
   secondary: 'button-secondary',
   danger: 'button-danger',
-  text: 'text-link',
+  'danger-outline': 'button-danger-outline',
 };
 
 export function ButtonLink({
@@ -22,11 +22,9 @@ export function ButtonLink({
   variant = 'primary',
   ...props
 }: ButtonLinkProps) {
-  const baseClassName = variant === 'text' ? '' : 'button-base';
-
   return (
     <Link
-      className={`${baseClassName} ${variantClassNames[variant]} ${className}`.trim()}
+      className={`button-base ${variantClassNames[variant]} ${className}`.trim()}
       {...props}
     >
       {children}

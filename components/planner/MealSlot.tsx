@@ -98,7 +98,7 @@ export default function MealSlot({
           disabled={isSaving}
           onClick={onClear}
           type="button"
-          variant="text"
+          variant="secondary"
         >
           {isSaving ? 'Saving...' : 'Clear meal'}
         </Button>

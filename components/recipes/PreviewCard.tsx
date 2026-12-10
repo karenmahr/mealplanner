@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { Recipe } from '@/types';
-import { ButtonLink } from '@/components/ui/ButtonLink';
+import { TextLink } from '@/components/ui/TextLink';
 
 type PreviewCardProps = {
   recipe: Recipe;
@@ -33,9 +33,7 @@ export default function PreviewCard({ recipe }: PreviewCardProps) {
             {recipe.ingredients.map((ingredient) => ingredient.name).join(', ')}
           </p>
         ) : null}
-        <ButtonLink href={`/recipes/${recipe.id}`} variant="text">
-          View recipe
-        </ButtonLink>
+        <TextLink href={`/recipes/${recipe.id}`}>View recipe</TextLink>
       </div>
     </article>
   );

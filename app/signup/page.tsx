@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 
 import { auth } from '@/auth';
 import { SignupForm } from '@/components/auth/SignupForm';
-import { ButtonLink } from '@/components/ui/ButtonLink';
+import { TextLink } from '@/components/ui/TextLink';
 
 export default async function SignupPage() {
   const session = await auth();
@@ -29,10 +29,7 @@ export default async function SignupPage() {
         <SignupForm />
 
         <p className="mt-6 text-sm text-slate-600">
-          Already have an account?{' '}
-          <ButtonLink href="/login" variant="text">
-            Sign in
-          </ButtonLink>
+          Already have an account? <TextLink href="/login">Sign in</TextLink>
         </p>
       </div>
     </main>

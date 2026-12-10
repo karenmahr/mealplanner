@@ -207,10 +207,10 @@ function IngredientFields({ defaultValue, error }: IngredientFieldsProps) {
             {ingredients.length > 1 ? (
               <Button
                 aria-label={`Remove ingredient ${index + 1}`}
-                className="px-3 py-2 text-red-700 hover:text-red-800"
+                className="px-3"
                 onClick={() => removeIngredient(index)}
                 type="button"
-                variant="text"
+                variant="danger-outline"
               >
                 Remove
               </Button>

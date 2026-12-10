@@ -30,7 +30,7 @@ export default function WeekNavigation({ weekStartDate }: WeekNavigationProps) {
         Week of {formatWeekRange(weekStartDate)}
       </p>
       {isCurrentWeek ? (
-        <span className="button-base order-4 col-span-2 bg-[#edf7ef] text-[#245a33] sm:order-none sm:col-auto">
+        <span className="order-4 col-span-2 rounded-lg bg-[#edf7ef] px-4 py-2.5 text-center text-sm font-semibold text-[#245a33] sm:order-none sm:col-auto">
           Current week
         </span>
       ) : (

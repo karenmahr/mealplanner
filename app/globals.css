@@ -69,9 +69,9 @@ body {
   }
 
   .button-secondary {
-    border: 1px solid #d6d3d1;
+    border: 1px solid #2e6f40;
     background: white;
-    color: #1f2937;
+    color: #245a33;
   }
 
   .button-secondary:hover {
@@ -87,6 +87,18 @@ body {
 
   .button-danger:hover {
     background: #991b1b;
+  }
+
+  .button-danger-outline {
+    border: 1px solid #b91c1c;
+    background: white;
+    color: #b91c1c;
+  }
+
+  .button-danger-outline:hover {
+    border-color: #991b1b;
+    background: #fef2f2;
+    color: #991b1b;
   }
 
   .text-link {
@@ -106,6 +118,7 @@ body {
     color: #1f2937;
     font-size: 0.875rem;
     font-weight: 600;
+    font-family: var(--font-inter), Arial, sans-serif;
     transition:
       box-shadow 150ms,
       color 150ms;

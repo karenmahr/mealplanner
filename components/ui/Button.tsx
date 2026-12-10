@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'text';
+export type ButtonVariant =
+  'primary' | 'secondary' | 'danger' | 'danger-outline';
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
@@ -11,7 +12,7 @@ const variantClassNames: Record<ButtonVariant, string> = {
   primary: 'button-primary',
   secondary: 'button-secondary',
   danger: 'button-danger',
-  text: 'text-link',
+  'danger-outline': 'button-danger-outline',
 };
 
 export function Button({
@@ -20,11 +21,9 @@ export function Button({
   variant = 'primary',
   ...props
 }: ButtonProps) {
-  const baseClassName = variant === 'text' ? '' : 'button-base';
-
   return (
     <button
-      className={`${baseClassName} ${variantClassNames[variant]} ${className}`.trim()}
+      className={`button-base ${variantClassNames[variant]} ${className}`.trim()}
       {...props}
     >
       {children}

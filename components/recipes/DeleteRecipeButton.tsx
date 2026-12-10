@@ -22,10 +22,9 @@ export default function DeleteRecipeButton({
   if (!isConfirming) {
     return (
       <Button
-        className="text-red-700 hover:text-red-800"
         onClick={() => setIsConfirming(true)}
         type="button"
-        variant="text"
+        variant="danger-outline"
       >
         Delete recipe
       </Button>
@@ -39,11 +38,10 @@ export default function DeleteRecipeButton({
         {isPending ? 'Deleting...' : 'Yes, delete'}
       </Button>
       <Button
-        className="text-slate-700 hover:text-slate-900"
         disabled={isPending}
         onClick={() => setIsConfirming(false)}
         type="button"
-        variant="text"
+        variant="secondary"
       >
         Cancel
       </Button>

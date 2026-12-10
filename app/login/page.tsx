@@ -1,5 +1,5 @@
 import { LoginForm } from '@/components/auth/LoginForm';
-import { ButtonLink } from '@/components/ui/ButtonLink';
+import { TextLink } from '@/components/ui/TextLink';
 
 export default function LoginPage() {
   return (
@@ -21,9 +21,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-sm text-slate-600">
           New to MealPlanner?{' '}
-          <ButtonLink href="/signup" variant="text">
-            Create an account
-          </ButtonLink>
+          <TextLink href="/signup">Create an account</TextLink>
         </p>
       </div>
     </main>

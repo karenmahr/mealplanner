@@ -5,7 +5,7 @@ import RecipeForm from '@/components/recipes/RecipeForm';
 import { isRecipeOwner } from '@/lib/current-user';
 import { updateRecipe } from '@/lib/recipe-actions';
 import { getRecipeById } from '@/lib/recipes';
-import { ButtonLink } from '@/components/ui/ButtonLink';
+import { TextLink } from '@/components/ui/TextLink';
 
 type EditRecipePageProps = {
   params: Promise<{ id: string }>;
@@ -30,9 +30,7 @@ export default async function EditRecipePage({ params }: EditRecipePageProps) {
       <main className="page-shell max-w-3xl py-12 sm:py-16">
         <p className="rounded-lg border border-stone-200 bg-white p-6 text-slate-700">
           You can only edit recipes you created.{' '}
-          <ButtonLink href={`/recipes/${recipe.id}`} variant="text">
-            Back to the recipe
-          </ButtonLink>
+          <TextLink href={`/recipes/${recipe.id}`}>Back to the recipe</TextLink>
         </p>
       </main>
     );
