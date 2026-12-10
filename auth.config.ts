@@ -11,6 +11,7 @@ export const authConfig = {
       const isLoggedIn = !!auth?.user;
 
       const isProtected =
+        nextUrl.pathname.startsWith('/planner') ||
         nextUrl.pathname.startsWith('/recipes/new') ||
         /^\/recipes\/[^/]+\/edit(\/|$)/.test(nextUrl.pathname);
 

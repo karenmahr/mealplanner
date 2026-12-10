@@ -3,10 +3,18 @@
 import { useState } from 'react';
 
 import DayColumn from '@/components/planner/DayColumn';
+import WeekNavigation from '@/components/planner/WeekNavigation';
+import {
+  assignMealPlanEntry,
+  clearMealPlanEntry,
+  type MealPlanEntry,
+} from '@/lib/meal-plan-actions';
 import type { MealType, PlannerAssignment, PlannerRecipe } from '@/types';
 
 type PlannerGridProps = {
   recipes: PlannerRecipe[];
+  weekStartDate: string;
+  initialEntries: MealPlanEntry[];
 };
 
 const days = [
@@ -19,28 +27,94 @@ const days = [
   'Sunday',
 ];
 
-export default function PlannerGrid({ recipes }: PlannerGridProps) {
-  const [assignments, setAssignments] = useState<PlannerAssignment>({});
+export default function PlannerGrid({
+  recipes,
+  weekStartDate,
+  initialEntries,
+}: PlannerGridProps) {
+  const [assignments, setAssignments] = useState<PlannerAssignment>(() =>
+    Object.fromEntries(
+      initialEntries.map((entry) => [
+        `${days[entry.dayOfWeek - 1]}-${entry.mealType}`,
+        entry.recipeId,
+      ])
+    )
+  );
+
   const [announcement, setAnnouncement] = useState('');
+  const [savingSlots, setSavingSlots] = useState<Record<string, boolean>>({});
 
-  function assignRecipe(day: string, mealType: MealType, recipeId: string) {
+  async function assignRecipe(
+    day: string,
+    mealType: MealType,
+    recipeId: string
+  ) {
     const recipe = recipes.find((item) => item.id === recipeId);
-    if (!recipe) return;
+    const dayOfWeek = days.indexOf(day) + 1;
+    const key = `${day}-${mealType}`;
 
-    setAssignments((current) => ({
-      ...current,
-      [`${day}-${mealType}`]: recipeId,
-    }));
-    setAnnouncement(`${recipe.title} planned for ${day} ${mealType}.`);
+    if (!recipe || dayOfWeek < 1 || savingSlots[key]) return;
+
+    setSavingSlots((current) => ({ ...current, [key]: true }));
+
+    try {
+      const result = await assignMealPlanEntry({
+        weekStartDate,
+        recipeId,
+        dayOfWeek,
+        mealType,
+      });
+
+      if (!result.success) {
+        setAnnouncement(result.error);
+        return;
+      }
+
+      setAssignments((current) => ({
+        ...current,
+        [key]: recipeId,
+      }));
+
+      setAnnouncement(`${recipe.title} planned for ${day} ${mealType}.`);
+    } catch {
+      setAnnouncement('Unable to save this meal. Please try again.');
+    } finally {
+      setSavingSlots((current) => ({ ...current, [key]: false }));
+    }
   }
 
-  function clearRecipe(day: string, mealType: MealType) {
-    setAssignments((current) => {
-      const next = { ...current };
-      delete next[`${day}-${mealType}`];
-      return next;
-    });
-    setAnnouncement(`${day} ${mealType} cleared.`);
+  async function clearRecipe(day: string, mealType: MealType) {
+    const dayOfWeek = days.indexOf(day) + 1;
+    const key = `${day}-${mealType}`;
+
+    if (dayOfWeek < 1 || savingSlots[key]) return;
+
+    setSavingSlots((current) => ({ ...current, [key]: true }));
+
+    try {
+      const result = await clearMealPlanEntry({
+        weekStartDate,
+        dayOfWeek,
+        mealType,
+      });
+
+      if (!result.success) {
+        setAnnouncement(result.error);
+        return;
+      }
+
+      setAssignments((current) => {
+        const next = { ...current };
+        delete next[key];
+        return next;
+      });
+
+      setAnnouncement(`${day} ${mealType} cleared.`);
+    } catch {
+      setAnnouncement('Unable to clear this meal. Please try again.');
+    } finally {
+      setSavingSlots((current) => ({ ...current, [key]: false }));
+    }
   }
 
   if (!recipes.length) {
@@ -83,6 +157,8 @@ export default function PlannerGrid({ recipes }: PlannerGridProps) {
         </p>
       </div>
 
+      <WeekNavigation weekStartDate={weekStartDate} />
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {days.map((day) => (
           <DayColumn
@@ -92,6 +168,7 @@ export default function PlannerGrid({ recipes }: PlannerGridProps) {
             onAssign={assignRecipe}
             onClear={clearRecipe}
             recipes={recipes}
+            savingSlots={savingSlots}
           />
         ))}
       </div>
