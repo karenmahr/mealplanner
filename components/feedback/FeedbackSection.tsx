@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -25,7 +24,7 @@ export default function FeedbackSection({
   const averageRating =
     reviews.length > 0
       ? reviews.reduce((total, review) => total + review.rating, 0) /
-      reviews.length
+        reviews.length
       : 0;
 
   const sortedReviews = [...reviews].sort(
@@ -34,7 +33,7 @@ export default function FeedbackSection({
 
   return (
     <section className="mt-12">
-      <div className="mb-8">
+      <div className="mb-6">
         <h2 className="text-2xl font-bold">Community Feedback</h2>
 
         <div className="mt-3 flex items-center gap-3">
@@ -74,12 +73,15 @@ export default function FeedbackSection({
         />
       ) : (
         <p className="mb-8 text-sm text-gray-600">
-          Please <a href="/login" className="font-semibold underline">sign in</a>{' '}
+          Please{' '}
+          <a href="/login" className="font-semibold underline">
+            sign in
+          </a>{' '}
           to leave a review.
         </p>
       )}
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         {sortedReviews.length > 0 ? (
           sortedReviews.map((review) => (
             <FeedbackItem

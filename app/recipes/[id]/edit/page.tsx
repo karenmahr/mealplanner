@@ -40,6 +40,7 @@ export default async function EditRecipePage({ params }: EditRecipePageProps) {
     <main className="page-shell max-w-3xl py-12 sm:py-16">
       <RecipeForm
         action={updateRecipe.bind(null, recipe.id)}
+        cancelHref={`/recipes/${recipe.id}`}
         initialValues={{
           title: recipe.title,
           description: recipe.description,

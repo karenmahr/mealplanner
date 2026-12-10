@@ -5,6 +5,7 @@ import { useActionState, useState } from 'react';
 import type { RecipeFormState } from '@/lib/recipe-actions';
 import type { RecipeIngredient, RecipeInput } from '@/types';
 import { Button } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 
 type RecipeFormProps = {
   action: (
@@ -13,6 +14,7 @@ type RecipeFormProps = {
   ) => Promise<RecipeFormState>;
   initialValues?: RecipeInput;
   mode: 'create' | 'edit';
+  cancelHref: string;
 };
 
 const emptyRecipe: RecipeInput = {
@@ -28,6 +30,7 @@ export default function RecipeForm({
   action,
   initialValues,
   mode,
+  cancelHref,
 }: RecipeFormProps) {
   const [state, formAction, isPending] = useActionState(action, {});
   const initial = initialValues ?? emptyRecipe;
@@ -115,9 +118,14 @@ export default function RecipeForm({
         </p>
       ) : null}
 
-      <Button disabled={isPending} type="submit">
-        {isPending ? 'Saving...' : submitLabel}
-      </Button>
+      <div className="flex flex-wrap gap-3">
+        <Button disabled={isPending} type="submit">
+          {isPending ? 'Saving...' : submitLabel}
+        </Button>
+        <ButtonLink href={cancelHref} variant="secondary">
+          Cancel
+        </ButtonLink>
+      </div>
     </form>
   );
 }
