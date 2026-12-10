@@ -7,19 +7,23 @@ import { sql } from '@/lib/mealplanner-db';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
-const weekSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => {
-  const date = new Date(`${value}T00:00:00Z`);
+const weekSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine((value) => {
+    const date = new Date(`${value}T00:00:00Z`);
 
-  return (
-    !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0, 10) === value &&
-    date.getUTCDay() === 1
-  );
-}, 'Week must start on a Monday.');
+    return (
+      !Number.isNaN(date.getTime()) &&
+      date.toISOString().slice(0, 10) === value &&
+      date.getUTCDay() === 1
+    );
+  }, 'Week must start on a Monday.');
 
 const assignmentSchema = z.object({
   weekStartDate: weekSchema,
-  recipeId: z.string()
+  recipeId: z
+    .string()
     .regex(/^[1-9]\d*$/)
     .refine((value) => Number.isSafeInteger(Number(value))),
   dayOfWeek: z.number().int().min(1).max(7),
@@ -34,8 +38,7 @@ export type MealPlanEntry = {
 };
 
 export type ActionResult<T = undefined> =
-  | { success: true; data: T }
-  | { success: false; error: string };
+  { success: true; data: T } | { success: false; error: string };
 
 type EntryRow = {
   id: number;
@@ -54,7 +57,7 @@ async function getAuthenticatedUserId(): Promise<number | null> {
 }
 
 export async function getWeeklyMealPlan(
-  weekStartDate: string,
+  weekStartDate: string
 ): Promise<ActionResult<MealPlanEntry[]>> {
   const parsedWeek = weekSchema.safeParse(weekStartDate);
   if (!parsedWeek.success) {
@@ -97,7 +100,7 @@ export async function getWeeklyMealPlan(
 }
 
 export async function assignMealPlanEntry(
-  input: unknown,
+  input: unknown
 ): Promise<ActionResult<{ id: number }>> {
   const parsed = assignmentSchema.safeParse(input);
   if (!parsed.success) {
@@ -154,7 +157,7 @@ export async function assignMealPlanEntry(
 }
 
 export async function clearMealPlanEntry(
-  input: unknown,
+  input: unknown
 ): Promise<ActionResult> {
   const schema = z.object({
     weekStartDate: weekSchema,

@@ -1,26 +1,25 @@
-
 import 'server-only';
 
 import { sql } from './mealplanner-db';
 
 export type FeedbackRecord = {
-    id: number;
-    author: string;
-    rating: number;
-    comment: string;
-    createdAt: string;
+  id: number;
+  author: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
 };
 
 export async function getFeedbackByRecipeId(
-    recipeId: string
+  recipeId: string
 ): Promise<FeedbackRecord[]> {
-    const parsedRecipeId = Number(recipeId);
+  const parsedRecipeId = Number(recipeId);
 
-    if (!Number.isInteger(parsedRecipeId) || parsedRecipeId <= 0) {
-        return [];
-    }
+  if (!Number.isInteger(parsedRecipeId) || parsedRecipeId <= 0) {
+    return [];
+  }
 
-    const rows = await sql`
+  const rows = await sql`
     SELECT
       feedback.id,
       users.name AS author,
@@ -33,11 +32,11 @@ export async function getFeedbackByRecipeId(
     ORDER BY feedback.created_at DESC, feedback.id DESC
   `;
 
-    return rows.map((row) => ({
-        id: Number(row.id),
-        author: String(row.author),
-        rating: Number(row.rating),
-        comment: row.comment ? String(row.comment) : '',
-        createdAt: new Date(row.created_at as string | Date).toISOString(),
-    }));
+  return rows.map((row) => ({
+    id: Number(row.id),
+    author: String(row.author),
+    rating: Number(row.rating),
+    comment: row.comment ? String(row.comment) : '',
+    createdAt: new Date(row.created_at as string | Date).toISOString(),
+  }));
 }
