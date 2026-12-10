@@ -47,7 +47,7 @@ export default function MealSlot({
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
             isAssigned
-              ? 'bg-[#2E6F40] text-white'
+              ? 'bg-[#245A33] text-white'
               : 'bg-stone-200 text-stone-700'
           }`}
         >
