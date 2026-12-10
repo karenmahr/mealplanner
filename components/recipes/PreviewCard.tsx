@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { Recipe } from '@/types';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import RecipeImagePlaceholder from './RecipeImagePlaceholder';
 
 type PreviewCardProps = {
   recipe: Recipe;
@@ -18,7 +19,7 @@ export default function PreviewCard({ recipe }: PreviewCardProps) {
           width={640}
         />
       ) : (
-        <div aria-hidden="true" className="h-52 w-full bg-[#edf7ef]" />
+        <RecipeImagePlaceholder className="h-52 w-full" />
       )}
       <div className="space-y-3 p-5">
         <p className="text-sm font-semibold text-[#2E6F40]">

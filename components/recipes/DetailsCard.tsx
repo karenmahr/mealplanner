@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import type { Recipe } from '@/types';
+import RecipeImagePlaceholder from './RecipeImagePlaceholder';
 
 type DetailsCardProps = {
   recipe: Recipe;
@@ -19,7 +20,7 @@ export default function DetailsCard({ recipe }: DetailsCardProps) {
           width={1280}
         />
       ) : (
-        <div aria-hidden="true" className="h-72 w-full sm:h-96 bg-[#edf7ef]" />
+        <RecipeImagePlaceholder className="h-72 w-full sm:h-96" />
       )}
       <div className="space-y-7 p-6 sm:p-8">
         <div>
