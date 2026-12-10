@@ -38,6 +38,9 @@ export default async function EditRecipePage({ params }: EditRecipePageProps) {
 
   return (
     <main className="page-shell max-w-3xl py-12 sm:py-16">
+      <TextLink className="mb-6 inline-flex" href={`/recipes/${recipe.id}`}>
+        ← Back to recipe
+      </TextLink>
       <RecipeForm
         action={updateRecipe.bind(null, recipe.id)}
         cancelHref={`/recipes/${recipe.id}`}

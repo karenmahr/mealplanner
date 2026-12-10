@@ -9,6 +9,7 @@ import { isRecipeOwner } from '@/lib/current-user';
 import { getRecipeById } from '@/lib/recipes';
 import FeedbackSection from '@/components/feedback/FeedbackSection';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { TextLink } from '@/components/ui/TextLink';
 
 type RecipeDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -31,19 +32,17 @@ export default async function RecipeDetailsPage({
 
   return (
     <main className="page-shell max-w-4xl py-12 sm:py-16">
-      <div className="mb-6 flex flex-wrap gap-3">
-        <ButtonLink href="/recipes" variant="secondary">
-          Back to recipes
-        </ButtonLink>
-        {canEdit ? (
-          <>
-            <ButtonLink href={`/recipes/${recipe.id}/edit`}>
-              Edit recipe
-            </ButtonLink>
-            <DeleteRecipeButton recipeId={recipe.id} />
-          </>
-        ) : null}
+      <div className="mb-4">
+        <TextLink href="/recipes">← Back to recipes</TextLink>
       </div>
+      {canEdit ? (
+        <div className="mb-6 flex flex-wrap gap-3">
+          <ButtonLink href={`/recipes/${recipe.id}/edit`} variant="secondary">
+            Edit recipe
+          </ButtonLink>
+          <DeleteRecipeButton recipeId={recipe.id} />
+        </div>
+      ) : null}
       <DetailsCard recipe={recipe} />
 
       <FeedbackSection
