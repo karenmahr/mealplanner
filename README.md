@@ -70,7 +70,7 @@ Make sure `DATABASE_URL` in `.env.local` points to the intended Neon database be
 
 ### Recipe API
 
-`GET /api/recipes` returns the catalog as JSON: `{ "recipes": [...], "count": 20 }`. The ingredient search on the recipes page calls this route from a client component.
+`GET /api/recipes` returns the catalog as JSON: `{ "recipes": [...], "count": number }`. The ingredient search on the recipes page calls this route from a client component.
 
 - `search`: matches recipe titles, for example `/api/recipes?search=rice`
 - `ingredients`: comma separated, and a recipe must contain all of them, for example `/api/recipes?ingredients=chicken,rice`
